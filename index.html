@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tom &amp; Tim English Workbook — Interactive 100 Units</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" id="btn-home" title="Go to Home">
+        <span class="brand-badge">T&amp;T</span>
+        <span class="brand-text">Tom &amp; Tim</span>
+      </button>
+
+      <div class="topbar-controls">
+        <select id="unit-jump" class="jump-select" aria-label="Jump to unit">
+          <option value="">Jump to Unit...</option>
+        </select>
+
+        <button class="pill-btn" id="btn-speed" title="Toggle speech speed">
+          <span id="speed-icon">🐇</span> <span id="speed-label">1.0x</span>
+        </button>
+
+        <button class="pill-btn active-blue" id="btn-vi" title="Show or hide Vietnamese hints">
+          👁️ <span id="vi-label">VI: ON</span>
+        </button>
+
+        <button class="pill-btn active-green" id="btn-sfx" title="Toggle sound effects">
+          <span id="sfx-icon">🔔</span>
+        </button>
+
+        <div class="star-pill" id="global-stars" title="Total stars earned">
+          ⭐ <span id="global-star-count">0</span> / 500
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+  <script src="./data/units_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
