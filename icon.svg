@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <circle cx="406" cy="112" r="46" fill="#f59e0b"/>
+  <path d="M406 80l9.5 21 22.8 2.2-17.2 15.2 5.2 22.4L406 129l-20.3 11.8 5.2-22.4-17.2-15.2 22.8-2.2z" fill="#fff"/>
+  <text x="256" y="305" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="186" font-weight="900" fill="#ffffff" letter-spacing="-6">T&amp;T</text>
+  <rect x="116" y="352" width="280" height="44" rx="22" fill="#16a34a"/>
+  <text x="256" y="383" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="800" fill="#ffffff">ENGLISH 150</text>
+</svg>
