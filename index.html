@@ -2976,7 +2976,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     unitNum: 1,
     tab: "words", // words | games | spell | grammar | story
     tier: "all",
-    wordLayout: "cards", // cards | grid
+    wordLayout: "grid", // grid | cards
     fcIndex: 0,
     fcFlipped: false,
     fcOrder: null,
@@ -3973,8 +3973,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
           <button class="chip ${view.tier === "bonus" ? "active-bonus" : ""}" data-tier="bonus">⭐ Bonus (5)</button>
         </div>
         <div class="filter-chips">
-          <button class="btn btn-sm ${view.wordLayout === "cards" ? "btn-primary" : "btn-ghost"}" data-layout="cards">🃏 Flashcards</button>
           <button class="btn btn-sm ${view.wordLayout === "grid" ? "btn-primary" : "btn-ghost"}" data-layout="grid">📋 Word List</button>
+          <button class="btn btn-sm ${view.wordLayout === "cards" ? "btn-primary" : "btn-ghost"}" data-layout="cards">🃏 Flashcards</button>
         </div>
       </div>`;
 
