@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#FFF9ED" />
-  <title>Tom &amp; Tim English Workbook — Interactive 150 Units</title>
+  <title>Tim &amp; Tom English — Interactive 150 Units</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -1764,7 +1764,7 @@ body {
     <div class="topbar-inner">
       <button class="brand-btn" id="btn-home" title="Go to Home">
         <span class="brand-badge">T&amp;T</span>
-        <span class="brand-text">Tom &amp; Tim</span>
+        <span class="brand-text">Tim &amp; Tom</span>
       </button>
 
       <div class="topbar-controls">
@@ -1785,7 +1785,7 @@ body {
         </button>
 
         <button class="pill-btn pet-pill" id="btn-tim-shop" title="Study Pet Shop">
-          <span id="pet-avatar">🐰</span> <span id="coin-count">0</span>🪙 · 🔥<span id="streak-count">0</span>
+          <span id="pet-avatar">🐱</span> <span id="coin-count">0</span>🪙 · 🔥<span id="streak-count">0</span>
         </button>
 
         <div class="star-pill" id="global-stars" title="Total stars earned">
@@ -1880,8 +1880,8 @@ window.WORKBOOK_UNITS = [{"unit":1,"stage":1,"title":"Colors \u0026 Shapes","slu
 
   // ---------- 5-Pet Study Buddy Picker (No Monkey!) ----------
   const PETS = [
+    { id: "cat", icon: "🐱", name: "Tom the Cat" },
     { id: "bunny", icon: "🐰", name: "Bin the Bunny" },
-    { id: "cat", icon: "🐱", name: "Mochi the Cat" },
     { id: "dog", icon: "🐶", name: "Cún Corgi" },
     { id: "panda", icon: "🐼", name: "Gấu Trúc" },
     { id: "fox", icon: "🦊", name: "Cáo Nhỏ" }
@@ -2132,7 +2132,7 @@ window.WORKBOOK_UNITS = [{"unit":1,"stage":1,"title":"Colors \u0026 Shapes","slu
       units: {},
       missed: [],
       lastUnit: 1,
-      pet: { petId: "bunny", coins: 0, streak: 0, lastActiveDate: "", owned: ["none"], equipped: "none" },
+      pet: { petId: "cat", coins: 0, streak: 0, lastActiveDate: "", owned: ["none"], equipped: "none" },
       pro: { active: false, code: "", plan: "", activatedAt: "", expiresAt: "" }
     };
   }
@@ -2609,7 +2609,7 @@ window.WORKBOOK_UNITS = [{"unit":1,"stage":1,"title":"Colors \u0026 Shapes","slu
       <div class="modal-backdrop" id="modal-bg">
         <div class="modal-card">
           <button class="modal-close" id="modal-x" aria-label="Close">✕</button>
-          <h2 style="margin:0; color:var(--orange-dark);">👑 Tom &amp; Tim PRO</h2>
+          <h2 style="margin:0; color:var(--orange-dark);">👑 Tim &amp; Tom PRO</h2>
           ${pro ? `
             <div class="panel green" style="margin:12px 0;">
               <strong>✅ Tài khoản VIP đang hoạt động!</strong>
@@ -2832,7 +2832,7 @@ window.WORKBOOK_UNITS = [{"unit":1,"stage":1,"title":"Colors \u0026 Shapes","slu
 
     appEl.innerHTML = `
       <section class="storybook-hero">
-        <h1>${petObj.icon} Learn With Tom &amp; Tim</h1>
+        <h1>${petObj.icon} Learn With Tim &amp; Tom</h1>
         <p class="hero-sub">Pick a fun lesson — listen, flip, speak &amp; win coins!</p>
         <div class="hero-pill-row">
           <button class="btn-continue" id="btn-continue">▶ Học tiếp Unit ${resumeNum}</button>
@@ -2845,7 +2845,7 @@ window.WORKBOOK_UNITS = [{"unit":1,"stage":1,"title":"Colors \u0026 Shapes","slu
 
       ${showPwaBar ? `
         <div class="pwa-banner">
-          <span>📲 Cài <strong>Tom &amp; Tim</strong> thành App trên điện thoại / iPad!</span>
+          <span>📲 Cài <strong>Tim &amp; Tom</strong> thành App trên điện thoại / iPad!</span>
           <div style="display:flex; gap:6px;">
             <button class="btn btn-primary btn-sm" id="btn-pwa-install">Cài ngay</button>
             <button class="btn btn-ghost btn-sm" id="btn-pwa-hide">✕</button>
@@ -4066,11 +4066,13 @@ window.WORKBOOK_UNITS = [{"unit":1,"stage":1,"title":"Colors \u0026 Shapes","slu
 
     if (step === 0) {
       const dialogueHtml = (u.dialogue || []).map((dl, idx) => {
+        const isTom = dl.speaker === "Tom";
         const isTim = dl.speaker === "Tim";
+        const badge = isTom ? `${petObj.icon} Tom` : isTim ? "👦 Tim" : "👦 " + esc(dl.speaker);
         return `
           <div style="margin-bottom:8px;">
-            <div class="chat-line ${isTim ? "tim" : "tom"}" data-dlg-idx="${idx}">
-              <span class="speaker-badge">${isTim ? petObj.icon + " Tim" : "👦 " + esc(dl.speaker)}</span>
+            <div class="chat-line ${isTom ? "tim" : "tom"}" data-dlg-idx="${idx}">
+              <span class="speaker-badge">${badge}</span>
               <div class="chat-bubble">${wrapTappableWords(esc(dl.line))}</div>
             </div>
             <div style="display:flex; gap:5px; margin:3px 0 0 8px; flex-wrap:wrap;">
