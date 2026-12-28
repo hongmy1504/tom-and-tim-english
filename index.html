@@ -1613,21 +1613,23 @@ button:focus-visible, select:focus-visible, input:focus-visible {
     background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(8px);
     border-top: 1.5px solid #e2e8f0;
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    padding: 5px 3px calc(5px + env(safe-area-inset-bottom));
     display: grid !important;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 3px;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
     box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
     border-radius: 0 !important;
   }
   .unit-tabs .tab-btn {
     flex-direction: column;
     gap: 2px;
-    min-height: 50px;
-    padding: 5px 2px !important;
-    font-size: 0.68rem !important;
-    border-radius: 10px;
+    min-height: 48px;
+    padding: 4px 1px !important;
+    font-size: 0.62rem !important;
+    border-radius: 9px;
     white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
   }
   .unit-tabs .tab-ic { font-size: 1.15rem; }
   .btn, .chip, .boss-opt, .unit-card { min-height: 44px; }
@@ -2248,6 +2250,148 @@ body {
   .tf-btns .tf-btn { flex: 1; text-align: center; }
 }
 
+/* ---------- Workbook Scoreboard, Warm-Up & Roleplay Studio ---------- */
+.wb-scoreboard {
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff7ed 0%, #eff6ff 100%);
+  border: 2px solid var(--orange-border);
+  margin-bottom: 12px;
+}
+.wb-scoreboard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.wb-bonus-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #b45309;
+  border: 1.5px solid #fcd34d;
+  font-size: 0.84rem;
+}
+.wb-score-bar {
+  width: 100%;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+.wb-score-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16a34a, #22c55e, #f59e0b);
+  transition: width 0.3s ease;
+}
+.wb-part-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.wb-part-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 11px;
+  border-radius: 13px;
+  border: 1.5px solid #e7dcc8;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.wb-part-pill span { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+.wb-part-pill:hover { border-color: var(--orange); }
+.wb-part-pill.active {
+  background: var(--orange);
+  border-color: var(--orange-dark);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25);
+}
+.wb-part-pill.active span { color: rgba(255, 255, 255, 0.92); }
+.wb-part-pill.done:not(.active) { border-color: var(--green); background: #f0fdf4; }
+
+.warmup-item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  margin: 5px 0;
+}
+.warmup-item-text { flex: 1; min-width: 180px; font-size: 0.92rem; line-height: 1.4; }
+.warmup-input {
+  min-width: 120px;
+  max-width: 180px;
+  padding: 4px 9px;
+  border-radius: 9px;
+  border: 1.5px solid var(--orange-border);
+  background: #fff;
+  font-size: 0.88rem;
+  font-family: inherit;
+}
+.warmup-input:focus { outline: none; border-color: var(--orange); }
+
+.roleplay-bar {
+  margin: 10px 0 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 2px solid var(--blue-border);
+}
+.roleplay-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.roleplay-turn-box {
+  margin: 8px 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff7ed;
+  border: 2px solid var(--orange);
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.14);
+}
+.chat-line.rp-focus {
+  outline: 3px solid var(--orange);
+  border-radius: 14px;
+  background: #fffbeb;
+}
+.apply-cta-bar {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+.smart-review-input {
+  width: 100%;
+  max-width: 240px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--blue-border);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+  margin-top: 8px;
+}
+.smart-review-input:focus { outline: none; border-color: var(--blue); }
+@media (max-width: 520px) {
+  .wb-part-pills { grid-template-columns: repeat(2, 1fr); }
+}
+
 </style>
 </head>
 <body>
@@ -2704,21 +2848,88 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     if (!state.units[unitNum]) {
       state.units[unitNum] = {
         known: [],
+        knownAt: {},
         games: { listen: false, match: false, spell: false, builder: false },
         spellDone: [],
         dialogueRead: [false, false, false],
         storyRead: [false, false, false],
         ican: [false, false, false],
-        wb: { a: false, bonus: false, b: false, c: false, de: false, f: false },
+        wb: { a: false, bonus: false, b: false, c: false, de: false, f: false, roleplay: false },
+        wbScores: { a: 0, b: 0, c: 0, d: 0, e: 0, bonus: 0, f: 0 },
         notes: {}
       };
     }
     const p = state.units[unitNum];
     if (!p.wb || typeof p.wb !== "object") {
-      p.wb = { a: false, bonus: false, b: false, c: false, de: false, f: false };
+      p.wb = { a: false, bonus: false, b: false, c: false, de: false, f: false, roleplay: false };
     }
+    if (!p.wbScores || typeof p.wbScores !== "object") {
+      p.wbScores = { a: 0, b: 0, c: 0, d: 0, e: 0, bonus: 0, f: 0 };
+    }
+    if (!p.knownAt || typeof p.knownAt !== "object") p.knownAt = {};
     if (!p.notes || typeof p.notes !== "object") p.notes = {};
     return p;
+  }
+
+  function setBestWbScore(unitNum, part, val) {
+    const p = getUnitProgress(unitNum);
+    const num = Math.max(0, Number(val) || 0);
+    if (num > (p.wbScores[part] || 0)) {
+      p.wbScores[part] = num;
+      saveState();
+      const sb = document.getElementById("wb-scoreboard-host");
+      const u = getUnitById(unitNum);
+      if (sb && u) sb.innerHTML = buildScoreboardHtml(u);
+    }
+  }
+
+  function buildScoreboardHtml(u) {
+    const p = getUnitProgress(u.unit);
+    const sc = p.wbScores || {};
+    const total = Math.min(60, (sc.a || 0) + (sc.b || 0) + (sc.c || 0) + (sc.d || 0) + (sc.e || 0) + (sc.f || 0));
+    const bonus = Math.min(5, sc.bonus || 0);
+    const pct = Math.round((total / 60) * 100);
+    return `
+      <div class="wb-scoreboard">
+        <div class="wb-scoreboard-top">
+          <span>🏆 Điểm bài tập Unit ${u.unit}: <strong>${total} / 60</strong></span>
+          <span class="wb-bonus-pill">⭐ Bonus: <strong>${bonus} / 5</strong></span>
+        </div>
+        <div class="wb-score-bar"><div class="wb-score-fill" style="width:${pct}%;"></div></div>
+      </div>`;
+  }
+
+  function getSmartReviewPool() {
+    const out = [];
+    const seen = new Set();
+    const today = todayISO();
+    const addEntry = (unitNum, key, reason) => {
+      const id = `${unitNum}:${key}`;
+      if (seen.has(id)) return;
+      const u = getUnitById(unitNum);
+      if (!u) return;
+      const w = getUnitVocab(u, "all").find(x => x.key === key);
+      if (!w) return;
+      seen.add(id);
+      out.push({ unit: u, word: w, reason });
+    };
+    (state.missed || []).forEach(m => addEntry(m.unit, m.key, "missed"));
+    const dueLearned = [];
+    const freshLearned = [];
+    UNITS.forEach(u => {
+      const p = state.units[u.unit];
+      if (!p || !Array.isArray(p.known)) return;
+      p.known.forEach(k => {
+        const dt = p.knownAt && p.knownAt[k];
+        if (dt && dt < today) dueLearned.push({ unit: u.unit, key: k });
+        else freshLearned.push({ unit: u.unit, key: k });
+      });
+    });
+    shuffle(dueLearned).slice(0, 8).forEach(x => addEntry(x.unit, x.key, "due"));
+    if (out.length < 6 && freshLearned.length) {
+      shuffle(freshLearned).slice(0, Math.min(8, 12 - out.length)).forEach(x => addEntry(x.unit, x.key, "recall"));
+    }
+    return out.slice(0, 12);
   }
 
   function getUnitStars(unitNum) {
@@ -2765,8 +2976,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     const p = getUnitProgress(unitNum);
     const idx = p.known.indexOf(key);
     const want = forceState === undefined ? idx === -1 : forceState;
-    if (want && idx === -1) { p.known.push(key); recordActivity(2); }
-    if (!want && idx !== -1) p.known.splice(idx, 1);
+    if (want && idx === -1) { p.known.push(key); p.knownAt[key] = todayISO(); recordActivity(2); }
+    if (want && !p.knownAt[key]) p.knownAt[key] = todayISO();
+    if (!want && idx !== -1) { p.known.splice(idx, 1); delete p.knownAt[key]; }
     if (want) removeMissed(unitNum, key);
     saveState();
     updateTopbar();
@@ -3005,6 +3217,10 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     b2DeState: {},
     readQuizState: {},
     storyPeekOpen: false,
+    wbPart: "a",
+    roleplay: { open: false, active: false, role: "", idx: 0 },
+    reviewInput: "",
+    reviewCheckStatus: null,
     bossState: null,
     reviewItems: [],
     reviewIdx: 0,
@@ -3400,6 +3616,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     view.b2DeState = {};
     view.readQuizState = {};
     view.storyPeekOpen = false;
+    view.wbPart = "a";
+    view.roleplay = { open: false, active: false, role: "", idx: 0 };
     view.bossState = null;
     view.builderIdx = 0;
     view.builderItems = buildUnitSentences(u);
@@ -3414,6 +3632,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
   function renderHome() {
     const { stars, started } = getTotalStats();
     const missedCount = state.missed.length;
+    const reviewPool = getSmartReviewPool();
     const totalUnits = UNITS.length || 150;
     const q = view.search.trim().toLowerCase();
 
@@ -3487,9 +3706,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
           </div>
         </div>` : ""}
 
-      ${missedCount > 0 ? `
+      ${reviewPool.length > 0 ? `
         <button class="review-cta" id="btn-start-review">
-          <span>🔁 Ôn lại <strong>${missedCount} từ hay quên</strong>!</span>
+          <span>🧠 <strong>Ôn tập Nhớ Dai (${reviewPool.length} từ)</strong>${missedCount > 0 ? ` · gồm ${missedCount} từ hay quên` : " · từ đến hạn ôn lại"}!</span>
           <span class="btn btn-orange btn-sm">Ôn ngay →</span>
         </button>` : ""}
 
@@ -3603,17 +3822,14 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     });
   }
 
-  // ---------- REVIEW MISSED WORDS VIEW ----------
+  // ---------- SMART SPACED REPETITION REVIEW VIEW ----------
   function startReviewSession() {
     Speech.stop();
-    view.reviewItems = state.missed.map(m => {
-      const u = getUnitById(m.unit);
-      if (!u) return null;
-      const w = getUnitVocab(u, "all").find(x => x.key === m.key);
-      return w ? { unit: u, word: w } : null;
-    }).filter(Boolean);
+    view.reviewItems = getSmartReviewPool();
     view.reviewIdx = 0;
     view.reviewFlipped = false;
+    view.reviewInput = "";
+    view.reviewCheckStatus = null;
     view.mode = "review";
     render();
   }
@@ -3627,13 +3843,14 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     const item = view.reviewItems[view.reviewIdx];
     const w = item.word;
     const tCls = w.tier === "levelup" ? "tier-levelup" : w.tier === "bonus" ? "tier-bonus" : "";
+    const reasonLbl = item.reason === "missed" ? "🔥 Từ hay quên" : item.reason === "due" ? "⏰ Đến hạn ôn lại" : "🧠 Nhớ dai";
     appEl.innerHTML = `
       <div class="unit-banner" style="background:var(--orange);">
         <div class="unit-banner-left">
-          <div class="unit-banner-icon">🔁</div>
+          <div class="unit-banner-icon">🧠</div>
           <div>
-            <h1>Review Missed Words</h1>
-            <div class="unit-banner-sub">${view.reviewIdx + 1} / ${view.reviewItems.length} · From Unit ${item.unit.unit}: ${esc(item.unit.title)}</div>
+            <h1>Ôn tập Nhớ Dai</h1>
+            <div class="unit-banner-sub">${view.reviewIdx + 1} / ${view.reviewItems.length} · ${reasonLbl} · Unit ${item.unit.unit}: ${esc(item.unit.title)}</div>
           </div>
         </div>
         <button class="btn btn-white-alpha" id="rev-back">← Back Home</button>
@@ -3644,31 +3861,54 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
           <div class="fc-face ${tCls}">
             <span class="fc-tier-badge ${w.tier}">Unit ${item.unit.unit}</span>
             ${renderVisual(w.icon, w.icon_color, w.word, "lg")}
-            <div class="fc-word">${esc(w.word)}</div>
-            <div class="fc-pos">(${esc(w.pos)}) <span class="fc-ipa">${esc(w.ipa)}</span></div>
-            <button class="btn btn-soft-blue btn-sm" id="rev-speak">🔊 Listen</button>
-            <div class="fc-hint">Tap card to flip &amp; see meaning</div>
+            <div class="fc-vi" style="font-size:1.15rem; margin-top:4px;">${esc(w.vi)}</div>
+            <div class="fc-pos" style="margin-bottom:4px;">(${esc(w.pos)}) <span class="fc-ipa">${esc(w.ipa)}</span></div>
+            <input type="text" id="rev-recall-inp" class="smart-review-input" placeholder="Gõ lại từ tiếng Anh..." value="${esc(view.reviewInput || "")}" />
+            <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+              <button type="button" class="btn btn-green btn-sm" id="rev-chk-btn">✓ Kiểm tra</button>
+              <button type="button" class="btn btn-soft-blue btn-sm" id="rev-speak">🔊 Nghe gợi ý</button>
+              <button type="button" class="btn btn-soft-orange btn-sm btn-mic" id="rev-mic-btn">🎤 Đọc thử</button>
+            </div>
+            ${view.reviewCheckStatus === "ok" ? `<div style="color:var(--green-dark); font-weight:800; margin-top:6px;">🎉 Chính xác: ${esc(w.word)}!</div>` : ""}
+            ${view.reviewCheckStatus === "err" ? `<div style="color:#b91c1c; font-weight:800; margin-top:6px;">Gần đúng — lật thẻ xem đáp án nhé!</div>` : ""}
+            <div id="rev-mic-out" style="width:100%;"></div>
+            <div class="fc-hint">Chạm thẻ để lật xem từ &amp; ví dụ</div>
           </div>
           <div class="fc-face fc-back ${tCls}">
-            <span class="fc-tier-badge ${w.tier}">Back</span>
+            <span class="fc-tier-badge ${w.tier}">Đáp án</span>
+            <div class="fc-word">${esc(w.word)}</div>
             <div class="fc-vi">${esc(w.vi)}</div>
             <div class="fc-example">${boldWord(w.example, w.word)}</div>
-            <button class="btn btn-soft-green btn-sm" id="rev-speak-ex">🔊 Hear Example</button>
+            <button type="button" class="btn btn-soft-green btn-sm" id="rev-speak-ex">🔊 Hear Example</button>
           </div>
         </div>
       </div>
 
       <div class="fc-controls">
-        <button class="btn btn-green" id="rev-gotit">✅ Got it! Remove from Review</button>
-        <button class="btn btn-soft-orange" id="rev-next">Next Word →</button>
+        <button class="btn btn-green" id="rev-gotit">✅ Nhớ rồi!</button>
+        <button class="btn btn-soft-orange" id="rev-next">Từ tiếp →</button>
       </div>
     `;
     document.getElementById("rev-back").addEventListener("click", () => { Speech.stop(); view.mode = "home"; render(); });
     document.getElementById("rev-card").addEventListener("click", e => {
-      if (e.target.closest("button")) return;
+      if (e.target.closest("button") || e.target.closest("input")) return;
       view.reviewFlipped = !view.reviewFlipped;
       SFX.flip();
       e.currentTarget.classList.toggle("flipped", view.reviewFlipped);
+    });
+    const rInp = document.getElementById("rev-recall-inp");
+    rInp.addEventListener("input", () => { view.reviewInput = rInp.value; });
+    rInp.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("rev-chk-btn").click(); });
+    document.getElementById("rev-chk-btn").addEventListener("click", () => {
+      if (normText(view.reviewInput) === normText(w.word)) {
+        view.reviewCheckStatus = "ok"; SFX.correct(); Speech.speak(w.word);
+      } else {
+        view.reviewCheckStatus = "err"; SFX.wrong();
+      }
+      renderReview();
+    });
+    document.getElementById("rev-mic-btn").addEventListener("click", e => {
+      SpeechCheck.listen(w.word, e.currentTarget, document.getElementById("rev-mic-out"));
     });
     document.getElementById("rev-speak").addEventListener("click", () => Speech.speak(w.word));
     document.getElementById("rev-speak-ex").addEventListener("click", () => Speech.speak(w.example));
@@ -3677,13 +3917,13 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       SFX.correct();
       view.reviewItems.splice(view.reviewIdx, 1);
       if (view.reviewIdx >= view.reviewItems.length) view.reviewIdx = 0;
-      view.reviewFlipped = false;
+      view.reviewFlipped = false; view.reviewInput = ""; view.reviewCheckStatus = null;
       if (!view.reviewItems.length) { SFX.win(); fireConfetti(); }
       renderReview();
     });
     document.getElementById("rev-next").addEventListener("click", () => {
       view.reviewIdx = (view.reviewIdx + 1) % view.reviewItems.length;
-      view.reviewFlipped = false;
+      view.reviewFlipped = false; view.reviewInput = ""; view.reviewCheckStatus = null;
       renderReview();
     });
   }
@@ -3713,11 +3953,12 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     const unlocked = canAccessFullUnit(u.unit);
 
     const tabs = [
-      { id: "words", ic: "🃏", tx: "Words", cls: "" },
+      { id: "words", ic: "📚", tx: "Words", cls: "" },
       { id: "games", ic: unlocked ? "🎯" : "🔒", tx: "Games", cls: "orange" },
       { id: "spell", ic: unlocked ? "✏️" : "🔒", tx: b2 ? "Form" : "Spell", cls: "" },
       { id: "grammar", ic: unlocked ? "💬" : "🔒", tx: "Grammar", cls: "green" },
       { id: "story", ic: unlocked ? "📖" : "🔒", tx: "Story", cls: "green" },
+      { id: "workbook", ic: unlocked ? "📝" : "🔒", tx: "Bài tập", cls: "orange" },
       { id: "boss", ic: unlocked ? "🏆" : "🔒", tx: "Boss", cls: "orange" }
     ];
 
@@ -3775,7 +4016,105 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     else if (view.tab === "spell") renderSpellTab(u, content);
     else if (view.tab === "grammar") renderGrammarTab(u, content);
     else if (view.tab === "story") renderStoryTab(u, content);
+    else if (view.tab === "workbook") renderWorkbookTab(u, content);
     else if (view.tab === "boss") renderBossTab(u, content);
+  }
+
+  // ---------- DEDICATED WORKBOOK TAB (A–F + SCOREBOARD /60 · BONUS /5) ----------
+  function renderWorkbookTab(u, container) {
+    const p = getUnitProgress(u.unit);
+    const b2 = isBook2(u);
+    const sc = p.wbScores || {};
+    const cur = view.wbPart || "a";
+    const parts = [
+      { id: "a", label: b2 ? "A. Word Form" : "A. Điền từ", sub: `${sc.a || 0}/10`, done: (sc.a || 0) >= 8 },
+      { id: "b", label: "B. Trắc nghiệm", sub: `${sc.b || 0}/10`, done: (sc.b || 0) >= 7 },
+      { id: "c", label: "C. Đọc hiểu", sub: `${sc.c || 0}/10`, done: (sc.c || 0) >= 7 },
+      { id: "d", label: b2 ? "D. Viết lại câu" : "D. Hỏi & Đáp", sub: `${sc.d || 0}/10`, done: (sc.d || 0) >= 8 },
+      { id: "e", label: b2 ? "E. Sửa lỗi sai" : "E. Xếp câu", sub: `${sc.e || 0}/10`, done: (sc.e || 0) >= 8 },
+      { id: "bonus", label: "⭐ Bonus", sub: `${sc.bonus || 0}/5`, done: (sc.bonus || 0) >= 4 },
+      { id: "f", label: b2 ? "F. Viết đoạn" : "F. Vẽ & Viết", sub: `${sc.f || 0}/10`, done: !!p.wb.f }
+    ];
+    container.innerHTML = `
+      <div id="wb-scoreboard-host">${buildScoreboardHtml(u)}</div>
+      <div class="wb-part-pills">
+        ${parts.map(pt => `<button type="button" class="wb-part-pill ${cur === pt.id ? "active" : ""} ${pt.done ? "done" : ""}" data-wbpart="${pt.id}">${pt.label}<span>${pt.done ? "✅ " : ""}${pt.sub}</span></button>`).join("")}
+      </div>
+      <div id="wb-part-body"></div>`;
+    container.querySelectorAll("[data-wbpart]").forEach(b => b.addEventListener("click", () => {
+      Speech.stop();
+      view.wbPart = b.dataset.wbpart;
+      renderWorkbookTab(u, container);
+    }));
+    const body = document.getElementById("wb-part-body");
+    if (cur === "a") {
+      if (b2) { initSpellItem(u, view.spellIdx || 0); renderWordFormationTab(u, body); }
+      else renderWordBankQuiz(u, body, "a");
+    } else if (cur === "b") {
+      renderGrammarMcB(u, body);
+    } else if (cur === "c") {
+      renderReadingQuizCD(u, body, getReadingFlatSentences(u), { includeD: false });
+    } else if (cur === "d") {
+      if (b2) renderBook2GrammarDE(u, body, "transform");
+      else renderBook1PartD(u, body);
+    } else if (cur === "e") {
+      if (b2) renderBook2GrammarDE(u, body, "errfix");
+      else renderBook1UnscrambleE(u, body);
+    } else if (cur === "bonus") {
+      renderWordBankQuiz(u, body, "bonus");
+    } else if (cur === "f") {
+      renderCreativeF(u, body);
+    }
+  }
+
+  function renderBook1PartD(u, container) {
+    const p = getUnitProgress(u.unit);
+    const ansObj = getUnitAns(u.unit);
+    const dItems = u.practice_d || [];
+    const sk = String(u.unit);
+    if (!view.readQuizState[sk]) view.readQuizState[sk] = { ans: Array(10).fill(null), showD: [false, false, false] };
+    const rs = view.readQuizState[sk];
+    const answeredCount = dItems.filter((_, i) => String(p.notes[`d${i}`] || "").trim().length > 0).length;
+    setBestWbScore(u.unit, "d", Math.min(10, answeredCount * 2));
+
+    const dHtml = dItems.map((it, i) => {
+      const savedVal = p.notes[`d${i}`] || "";
+      const modelAns = (ansObj && ansObj.d && ansObj.d[i]) ? ansObj.d[i] : "";
+      return `
+        <div class="open-q-card">
+          <div><strong>${i + 1}.</strong> ${esc(it.q)}</div>
+          <input type="text" class="wb-text-input" data-dnote-s="${i}" value="${esc(savedVal)}" placeholder="${esc(it.starter || "Gõ câu trả lời của bạn...")}" />
+          ${i < 3 && modelAns ? `
+            <div style="margin-top:6px;">
+              <button type="button" class="btn btn-soft-blue btn-sm" data-dtog-s="${i}">💡 Gợi ý đáp án</button>
+            </div>
+            ${rs.showD[i] ? `<div class="model-ans-box">💡 ${esc(modelAns)}</div>` : ""}
+          ` : ""}
+        </div>`;
+    }).join("");
+
+    container.innerHTML = `
+      <div class="panel blue">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <h2 style="margin:0; color:var(--blue-dark);">✍️ D. Answer the Questions (5)</h2>
+          <span class="word-counter ${answeredCount >= 5 ? "in-range" : ""}" id="d-score-pill">Đã trả lời: ${answeredCount}/${dItems.length} (${Math.min(10, answeredCount * 2)}/10đ)</span>
+        </div>
+        <p style="margin:0 0 8px; font-size:0.84rem; color:var(--muted);">Tự động lưu trên máy — mỗi câu trả lời +2 điểm vào bảng tổng điểm!</p>
+        ${dHtml}
+      </div>`;
+    container.querySelectorAll("[data-dnote-s]").forEach(inp => inp.addEventListener("input", () => {
+      p.notes[`d${inp.dataset.dnoteS}`] = inp.value;
+      saveState();
+      const cnt = dItems.filter((_, i) => String(p.notes[`d${i}`] || "").trim().length > 0).length;
+      setBestWbScore(u.unit, "d", Math.min(10, cnt * 2));
+      const sp = document.getElementById("d-score-pill");
+      if (sp) { sp.textContent = `Đã trả lời: ${cnt}/${dItems.length} (${Math.min(10, cnt * 2)}/10đ)`; sp.classList.toggle("in-range", cnt >= 5); }
+    }));
+    container.querySelectorAll("[data-dtog-s]").forEach(b => b.addEventListener("click", () => {
+      const i = parseInt(b.dataset.dtogS, 10);
+      rs.showD[i] = !rs.showD[i];
+      renderBook1PartD(u, container);
+    }));
   }
 
   // ---------- TAB 1: WORDS & FLASHCARDS + WORD BANK A & BONUS ----------
@@ -3795,12 +4134,13 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
 
     const pillsHtml = `
       <div class="step-pills">
-        <button class="step-pill ${ws === "cards" ? "active" : ""}" data-wstep="cards">🃏 Thẻ từ (35)</button>
+        <button class="step-pill ${ws === "cards" ? "active" : ""}" data-wstep="cards">📚 Từ vựng (35)</button>
         ${b2
           ? `<button class="step-pill" data-wstep="jump_form">${unlocked ? "🧪" : "🔒"} Word Form A →</button>`
           : `<button class="step-pill ${ws === "fill_a" ? "active" : ""}" data-wstep="fill_a">${unlocked ? "📝" : "🔒"} Điền từ A (10)${p.wb.a ? '<span class="wb-badge-done">✓</span>' : ""}</button>`
         }
         <button class="step-pill ${ws === "bonus" ? "active orange" : ""}" data-wstep="bonus">${unlocked ? "⭐" : "🔒"} Bonus (5)${p.wb.bonus ? '<span class="wb-badge-done">✓</span>' : ""}</button>
+        <button class="step-pill" data-wstep="jump_wb">${unlocked ? "📝" : "🔒"} Bài tập A–F →</button>
       </div>`;
 
     container.innerHTML = pillsHtml + `<div id="words-step-body"></div>`;
@@ -3811,6 +4151,12 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       if (target === "jump_form") {
         view.tab = "spell";
         initSpellItem(u, view.spellIdx || 0);
+        renderUnit();
+        return;
+      }
+      if (target === "jump_wb") {
+        view.tab = "workbook";
+        view.wbPart = "a";
         renderUnit();
         return;
       }
@@ -3930,6 +4276,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     document.getElementById("wb-check").addEventListener("click", () => {
       fs.checked = true;
       const sc = fs.placed.reduce((acc, v, i) => acc + (v === keyArr[i] ? 1 : 0), 0);
+      setBestWbScore(u.unit, isBonus ? "bonus" : "a", sc);
       if (sc / src.items.length >= 0.8) {
         SFX.win(); fireConfetti();
         if (!p.wb[kind]) {
@@ -4482,6 +4829,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
         SFX.correct();
         Speech.speak(item.prompt.replace("__________", item.ans));
         if (!p.spellDone.includes(i)) p.spellDone.push(i);
+        setBestWbScore(u.unit, "a", Math.min(10, p.spellDone.length));
         if (p.spellDone.length >= items.length && !p.games.spell) {
           p.games.spell = true; recordActivity(10); SFX.win(); fireConfetti();
         }
@@ -4704,6 +5052,25 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
   }
 
   function renderGrammarTab(u, container) {
+    const p = getUnitProgress(u.unit);
+    const warmupItemsHtml = (u.warmup.items || []).map((raw, wi) => {
+      const hasBlank = /_{3,}/.test(raw);
+      const saved = p.notes[`wu${wi}`] || "";
+      const txtHtml = hasBlank
+        ? esc(raw).replace(/_{3,}/, `<input type="text" class="warmup-input" data-wuin="${wi}" value="${esc(saved)}" placeholder="Gõ đáp án..." />`)
+        : esc(raw);
+      const speakText = String(raw || "").replace(/_{3,}/g, "blank");
+      return `
+        <div class="warmup-item-row">
+          <div class="warmup-item-text"><strong>${wi + 1}.</strong> ${txtHtml}</div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" class="mini-action" data-say="${esc(speakText)}">🔊</button>
+            <button type="button" class="mini-action btn-mic" data-mic-id="wumic-${wi}" data-mic-txt="${esc(speakText)}">🎤</button>
+          </div>
+          <div id="wumic-${wi}" style="width:100%;"></div>
+        </div>`;
+    }).join("");
+
     const warmupHtml = `
       <div class="panel orange">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -4711,10 +5078,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
           <button class="btn btn-soft-orange btn-sm" data-say="${esc(u.warmup.drill_text)}">🔊 Hear Phonics</button>
         </div>
         <p style="margin:6px 0 4px;"><strong>${esc(u.warmup.drill_label)}</strong> ${esc(u.warmup.drill_text)}</p>
-        <p style="margin:6px 0 2px;"><strong>${esc(u.warmup.review_label)}</strong></p>
-        <ol style="margin:2px 0 0 18px; padding:0;">
-          ${(u.warmup.items || []).map(x => `<li style="margin:2px 0;">${esc(x)}</li>`).join("")}
-        </ol>
+        <p style="margin:6px 0 4px;"><strong>${esc(u.warmup.review_label)}</strong></p>
+        ${warmupItemsHtml}
       </div>`;
 
     const kpHtml = (u.key_patterns || []).map((kp, i) => `
@@ -4745,7 +5110,6 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
         <span><strong>${esc(lr.label)}</strong> ${esc(lr.text)}</span>
       </p>`).join("");
 
-    const p = getUnitProgress(u.unit);
     const b2 = isBook2(u);
     const step = view.grammarStep || 0;
     const pillsHtml = `
@@ -4836,6 +5200,10 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     }));
     body.querySelectorAll("[data-mic-txt]").forEach(b => b.addEventListener("click", () => {
       SpeechCheck.listen(b.dataset.micTxt, b, document.getElementById(b.dataset.micId));
+    }));
+    body.querySelectorAll("[data-wuin]").forEach(inp => inp.addEventListener("input", () => {
+      p.notes[`wu${inp.dataset.wuin}`] = inp.value;
+      saveState();
     }));
 
     const sbHint = document.getElementById("sb-hint");
@@ -4952,6 +5320,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       }
       if (ms.picked.every(x => x !== null)) {
         const rc = ms.picked.reduce((acc, ch, idx) => acc + (ch === ansStr[idx] ? 1 : 0), 0);
+        setBestWbScore(u.unit, "b", rc);
         if (rc >= 7 && !p.wb.b) {
           p.wb.b = true;
           recordActivity(15);
@@ -5053,6 +5422,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       if (normText(built) === normText(target)) {
         us.status = "ok";
         us.done[us.idx] = true;
+        setBestWbScore(u.unit, "e", us.done.filter(Boolean).length * 2);
         SFX.correct(); Speech.speak(target);
         if (us.done.every(Boolean) && !p.wb.de) {
           p.wb.de = true; recordActivity(10); SFX.win(); fireConfetti();
@@ -5064,10 +5434,10 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     });
   }
 
-  function renderBook2GrammarDE(u, container) {
+  function renderBook2GrammarDE(u, container, forcedMode) {
     const p = getUnitProgress(u.unit);
     const ansObj = getUnitAns(u.unit);
-    const mode = view.gramSubMode === "errfix" ? "errfix" : "transform";
+    const mode = forcedMode || (view.gramSubMode === "errfix" ? "errfix" : "transform");
     const sk = `${u.unit}:${mode}`;
     const isErr = mode === "errfix";
     const items = isErr ? (u.practice_e || []) : (u.practice_d || []);
@@ -5082,7 +5452,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     }
     const st = view.b2DeState[sk];
 
-    const subHtml = `
+    const subHtml = forcedMode ? "" : `
       <div class="wb-sub-tabs">
         <button type="button" class="wb-sub-btn ${!isErr ? "active" : ""}" data-b2sub="transform">🔑 Viết lại câu D (5)</button>
         <button type="button" class="wb-sub-btn ${isErr ? "active" : ""}" data-b2sub="errfix">🔎 Sửa lỗi sai E (5)</button>
@@ -5131,18 +5501,20 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       const kwOk = isErr || !items[i].keyword || userVal.includes(normText(items[i].keyword));
       if (userVal && userVal === modelVal && kwOk) {
         st.status[i] = "ok"; SFX.correct(); Speech.speak(ansList[i]);
-        if (st.status.filter(x => x === "ok").length >= 4 && !p.wb.de) {
+        const okCnt = st.status.filter(x => x === "ok").length;
+        setBestWbScore(u.unit, isErr ? "e" : "d", okCnt * 2);
+        if (okCnt >= 4 && !p.wb.de) {
           p.wb.de = true; recordActivity(10); SFX.win(); fireConfetti();
         }
       } else {
         st.status[i] = "err"; st.show[i] = true; SFX.wrong();
       }
-      renderBook2GrammarDE(u, container);
+      renderBook2GrammarDE(u, container, forcedMode);
     }));
     container.querySelectorAll("[data-b2rev]").forEach(b => b.addEventListener("click", () => {
       const i = parseInt(b.dataset.b2rev, 10);
       st.show[i] = !st.show[i];
-      renderBook2GrammarDE(u, container);
+      renderBook2GrammarDE(u, container, forcedMode);
     }));
     container.querySelectorAll("[data-say]").forEach(b => b.addEventListener("click", () => Speech.speak(b.dataset.say)));
   }
@@ -5182,13 +5554,47 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     }
 
     if (step === 0) {
-      const dialogueHtml = (u.dialogue || []).map((dl, idx) => {
+      const dlgList = u.dialogue || [];
+      const speakers = Array.from(new Set(dlgList.map(d => d.speaker).filter(Boolean)));
+      const rp = view.roleplay || { open: false, active: false, role: "", idx: 0 };
+      if (speakers.length && !speakers.includes(rp.role)) rp.role = speakers[0];
+      const speakerIcon = name => name === "Tom" ? `${petObj.icon} ${name}` : name === "Tim" ? `👦 ${name}` : `🧑 ${name}`;
+
+      const roleBarHtml = rp.open ? `
+        <div class="roleplay-bar">
+          <div style="font-weight:900; color:var(--blue-dark);">🎭 Nhập vai nói — Chọn nhân vật của bạn:</div>
+          <div class="roleplay-roles">
+            ${speakers.map(sp => `<button type="button" class="wb-sub-btn ${rp.role === sp ? "active" : ""}" data-rprole="${esc(sp)}">${esc(speakerIcon(sp))}</button>`).join("")}
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn btn-primary btn-sm" id="rp-start">${rp.active ? "🔁 Bắt đầu lại" : "▶ Bắt đầu đối thoại"}</button>
+            ${rp.active ? `<button type="button" class="btn btn-ghost btn-sm" id="rp-end">⏹ Kết thúc</button>` : ""}
+          </div>
+        </div>` : "";
+
+      const curTurn = rp.active && dlgList[rp.idx] ? dlgList[rp.idx] : null;
+      const isMyTurn = curTurn && curTurn.speaker === rp.role;
+      const turnBoxHtml = curTurn ? `
+        <div class="roleplay-turn-box">
+          <div style="font-weight:900; color:var(--orange-dark); margin-bottom:4px;">
+            ${isMyTurn ? `🎤 Đến lượt bạn (${esc(rp.role)}) nói! (Câu ${rp.idx + 1}/${dlgList.length})` : `🔊 Đang nghe ${esc(curTurn.speaker)} nói... (Câu ${rp.idx + 1}/${dlgList.length})`}
+          </div>
+          <div style="font-size:1rem; font-weight:700; margin-bottom:8px;">"${esc(curTurn.line)}"</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            ${isMyTurn ? `<button type="button" class="btn btn-orange btn-sm btn-mic" id="rp-mic">🎤 Bấm để nói</button>` : `<button type="button" class="btn btn-soft-blue btn-sm" id="rp-replay">🔊 Nghe lại</button>`}
+            <button type="button" class="btn btn-green btn-sm" id="rp-next">${rp.idx + 1 >= dlgList.length ? "🏁 Hoàn thành (+10🪙)" : "⏭️ Qua câu tiếp"}</button>
+          </div>
+          <div id="rp-mic-out"></div>
+        </div>` : "";
+
+      const dialogueHtml = dlgList.map((dl, idx) => {
         const isTom = dl.speaker === "Tom";
         const isTim = dl.speaker === "Tim";
         const badge = isTom ? `${petObj.icon} Tom` : isTim ? "👦 Tim" : "👦 " + esc(dl.speaker);
+        const focusCls = rp.active && rp.idx === idx ? "rp-focus" : "";
         return `
           <div style="margin-bottom:8px;">
-            <div class="chat-line ${isTom ? "tim" : "tom"}" data-dlg-idx="${idx}">
+            <div class="chat-line ${isTom ? "tim" : "tom"} ${focusCls}" data-dlg-idx="${idx}">
               <span class="speaker-badge">${badge}</span>
               <div class="chat-bubble">${wrapTappableWords(esc(dl.line))}</div>
             </div>
@@ -5206,11 +5612,14 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
         <div class="panel green">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <h2 style="color:var(--green-dark); margin:0;">🎭 Speaking Dialogue</h2>
-            <div style="display:flex; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn ${rp.open ? "btn-orange" : "btn-soft-orange"} btn-sm" id="dlg-rp-toggle">🎭 Nhập vai nói</button>
               <button class="btn btn-green btn-sm" id="dlg-play">▶ Play All</button>
               <button class="btn btn-ghost btn-sm" id="dlg-stop">⏹ Stop</button>
             </div>
           </div>
+          ${roleBarHtml}
+          ${turnBoxHtml}
           ${dialogueHtml}
           <div class="read-aloud-bar">
             <span><strong>🗣️ Read aloud 3 times:</strong></span>
@@ -5219,6 +5628,64 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
           ${u.quick_game ? `<p style="margin:10px 0 0; font-size:0.92rem; color:var(--orange-dark); background:var(--orange-soft); border:1.5px solid var(--orange-border); border-radius:10px; padding:8px 10px;"><strong>🎮 Quick Game (2 min):</strong> ${esc(u.quick_game)}</p>` : ""}
           ${u.speaking_challenge ? `<p style="margin:10px 0 0; font-size:0.92rem; color:var(--orange-dark); background:var(--orange-soft); border:1.5px solid var(--orange-border); border-radius:10px; padding:8px 10px;"><strong>🎤 Speaking Challenge (1 min):</strong> ${esc(u.speaking_challenge)}</p>` : ""}
         </div>`;
+
+      document.getElementById("dlg-rp-toggle").addEventListener("click", () => {
+        Speech.stop();
+        view.roleplay.open = !view.roleplay.open;
+        if (!view.roleplay.open) view.roleplay.active = false;
+        renderStoryTab(u, container);
+      });
+      body.querySelectorAll("[data-rprole]").forEach(btn => btn.addEventListener("click", () => {
+        view.roleplay.role = btn.dataset.rprole;
+        renderStoryTab(u, container);
+      }));
+      const playCurrentPartnerLine = () => {
+        const line = dlgList[view.roleplay.idx];
+        if (!line || line.speaker === view.roleplay.role) return;
+        Speech.speak(line.line, null, () => {
+          if (!view.roleplay.active || view.mode !== "unit" || view.tab !== "story" || view.storyStep !== 0) return;
+          setTimeout(() => {
+            if (!view.roleplay.active) return;
+            if (view.roleplay.idx + 1 < dlgList.length) {
+              view.roleplay.idx++;
+              renderStoryTab(u, container);
+              playCurrentPartnerLine();
+            }
+          }, 350);
+        });
+      };
+      const rpStart = document.getElementById("rp-start");
+      if (rpStart) rpStart.addEventListener("click", () => {
+        Speech.stop();
+        view.roleplay.active = true;
+        view.roleplay.idx = 0;
+        renderStoryTab(u, container);
+        playCurrentPartnerLine();
+      });
+      const rpEnd = document.getElementById("rp-end");
+      if (rpEnd) rpEnd.addEventListener("click", () => {
+        Speech.stop(); view.roleplay.active = false; renderStoryTab(u, container);
+      });
+      const rpMic = document.getElementById("rp-mic");
+      if (rpMic) rpMic.addEventListener("click", () => {
+        SpeechCheck.listen(curTurn.line, rpMic, document.getElementById("rp-mic-out"));
+      });
+      const rpReplay = document.getElementById("rp-replay");
+      if (rpReplay) rpReplay.addEventListener("click", () => Speech.speak(curTurn.line));
+      const rpNext = document.getElementById("rp-next");
+      if (rpNext) rpNext.addEventListener("click", () => {
+        Speech.stop();
+        if (view.roleplay.idx + 1 >= dlgList.length) {
+          view.roleplay.active = false;
+          if (!p.wb.roleplay) { p.wb.roleplay = true; recordActivity(10); }
+          SFX.win(); fireConfetti();
+          renderStoryTab(u, container);
+        } else {
+          view.roleplay.idx++;
+          renderStoryTab(u, container);
+          playCurrentPartnerLine();
+        }
+      });
 
       body.querySelectorAll("[data-lookup]").forEach(el => el.addEventListener("click", () => showWordToast(el.dataset.lookup)));
       body.querySelectorAll("[data-say]").forEach(b => b.addEventListener("click", () => Speech.speak(b.dataset.say)));
@@ -5333,7 +5800,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     }
   }
 
-  function renderReadingQuizCD(u, container, flatSentences) {
+  function renderReadingQuizCD(u, container, flatSentences, opts) {
+    const includeD = !opts || opts.includeD !== false;
     const p = getUnitProgress(u.unit);
     const ansObj = getUnitAns(u.unit);
     const b2 = isBook2(u);
@@ -5411,7 +5879,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
           <h3 style="margin:12px 0 8px; color:var(--blue-dark);">C2. Fun Quiz — Đúng hay Sai? (6–10)</h3>
           ${part2}
         </div>
-        ${dItems.length ? `<div class="panel blue"><h2 style="margin:0 0 8px; color:var(--blue-dark);">✍️ D. Answer the Questions (5)</h2><p style="margin:0 0 8px; font-size:0.84rem; color:var(--muted);">Câu trả lời của bạn tự động lưu lại trên máy!</p>${dHtml}</div>` : ""}`;
+        ${includeD && dItems.length ? `<div class="panel blue"><h2 style="margin:0 0 8px; color:var(--blue-dark);">✍️ D. Answer the Questions (5)</h2><p style="margin:0 0 8px; font-size:0.84rem; color:var(--muted);">Câu trả lời của bạn tự động lưu lại trên máy!</p>${dHtml}</div>` : ""}`;
     } else {
       const tfng = (pc.tfng_items || []).map((txt, i) => {
         const picked = rs.ans[i], right = getRight(i);
@@ -5461,11 +5929,11 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
 
     document.getElementById("st-peek-btn").addEventListener("click", () => {
       view.storyPeekOpen = !view.storyPeekOpen;
-      renderReadingQuizCD(u, container, flatSentences);
+      renderReadingQuizCD(u, container, flatSentences, opts);
     });
     document.getElementById("c-reset").addEventListener("click", () => {
       delete view.readQuizState[sk];
-      renderReadingQuizCD(u, container, flatSentences);
+      renderReadingQuizCD(u, container, flatSentences, opts);
     });
     container.querySelectorAll("[data-ci]").forEach(btn => btn.addEventListener("click", () => {
       const i = parseInt(btn.dataset.ci, 10);
@@ -5476,20 +5944,23 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       else SFX.wrong();
       if (rs.ans.every(x => x !== null)) {
         const rc = rs.ans.reduce((acc, v, idx) => acc + (v === getRight(idx) ? 1 : 0), 0);
+        setBestWbScore(u.unit, "c", rc);
         if (rc >= 7 && !p.wb.c) {
           p.wb.c = true; recordActivity(15); SFX.win(); fireConfetti();
         }
       }
-      renderReadingQuizCD(u, container, flatSentences);
+      renderReadingQuizCD(u, container, flatSentences, opts);
     }));
     container.querySelectorAll("[data-dnote]").forEach(inp => inp.addEventListener("input", () => {
       p.notes[`d${inp.dataset.dnote}`] = inp.value;
       saveState();
+      const cnt = (u.practice_d || []).filter((_, i) => String(p.notes[`d${i}`] || "").trim().length > 0).length;
+      setBestWbScore(u.unit, "d", Math.min(10, cnt * 2));
     }));
     container.querySelectorAll("[data-dtog]").forEach(b => b.addEventListener("click", () => {
       const i = parseInt(b.dataset.dtog, 10);
       rs.showD[i] = !rs.showD[i];
-      renderReadingQuizCD(u, container, flatSentences);
+      renderReadingQuizCD(u, container, flatSentences, opts);
     }));
   }
 
@@ -5547,6 +6018,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       }));
       document.getElementById("wf-copy").addEventListener("click", e => copyToClipboard(ta.value, e.currentTarget));
       document.getElementById("wf-done").addEventListener("click", () => {
+        setBestWbScore(u.unit, "f", 10);
         if (!p.wb.f) { p.wb.f = true; recordActivity(10); SFX.win(); fireConfetti(); }
         renderCreativeF(u, container);
       });
@@ -5667,6 +6139,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       });
     }
     document.getElementById("cf-done").addEventListener("click", () => {
+      setBestWbScore(u.unit, "f", 10);
       if (!p.wb.f) { p.wb.f = true; recordActivity(10); SFX.win(); fireConfetti(); }
       renderCreativeF(u, container);
     });
