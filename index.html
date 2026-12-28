@@ -1193,6 +1193,146 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 }
 .vip-input:focus { border-color: var(--blue); outline: none; }
 
+/* VietQR Payment Box */
+.vietqr-card {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--blue-soft);
+  border: 1.5px solid var(--blue-border);
+  font-size: 0.86rem;
+}
+.vietqr-title {
+  font-weight: 800;
+  color: var(--blue-dark);
+  font-size: 0.94rem;
+  margin-bottom: 8px;
+}
+.qr-plan-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qr-plan-btn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1.5px solid var(--blue-border);
+  background: #ffffff;
+  color: var(--blue-dark);
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.qr-plan-btn:hover { background: #dbeafe; }
+.qr-plan-btn.active {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue-dark);
+  box-shadow: 0 3px 0 rgba(29, 78, 216, 0.35);
+}
+.vietqr-body {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  padding: 10px;
+}
+.vietqr-img {
+  width: 175px;
+  max-width: 185px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  flex-shrink: 0;
+  display: block;
+}
+.qr-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qr-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+.qr-row > span:first-child { color: var(--muted); }
+.qr-inline-val {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.qr-details code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  word-break: break-all;
+}
+.btn-mini-copy {
+  border: 1px solid var(--blue-border);
+  background: #eff6ff;
+  color: var(--blue-dark);
+  border-radius: 8px;
+  padding: 2px 7px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-mini-copy:hover { background: #dbeafe; }
+.zalo-cta-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--blue-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zalo-cta-text {
+  font-size: 0.84rem;
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+.zalo-cta-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.zalo-cta-btns a.btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 520px) {
+  .vietqr-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .vietqr-img {
+    width: 100%;
+    max-width: 185px;
+    margin: 0 auto;
+  }
+  .zalo-cta-btns .btn {
+    flex: 1;
+    text-align: center;
+  }
+}
+
 /* Tim's Banana Shop */
 .pet-stage {
   text-align: center;
@@ -1820,10 +1960,18 @@ window.WORKBOOK_UNITS = [{"unit":1,"stage":1,"title":"Colors \u0026 Shapes","slu
   // ---------- Monetization & VIP Config (Edit contact info anytime!) ----------
   const PRO_CONFIG = {
     annualPrice: "299.000đ / năm",
+    annualAmount: 299000,
     lifetimePrice: "499.000đ (Trọn đời)",
+    lifetimeAmount: 499000,
+    bankCode: "VCB",
+    bankName: "Vietcombank",
+    accountNo: "0331000401350",
+    accountName: "TRAN THI HONG MY",
+    zaloPhone: "0905279584",
+    zaloUrl: "https://zalo.me/0905279584",
     comboText: "Trọn bộ Web/App 150 bài (Pre-A1 → B2) + 2 sách PDF in tại nhà (611 trang)",
-    zaloContact: "Nhắn Zalo / Facebook giáo viên để nhận Mã VIP ngay!",
-    bankHint: "Chuyển khoản VietQR · Nội dung: TOMTIM + SĐT",
+    bankHint: "Vietcombank · STK: 0331000401350 · Chủ TK: TRAN THI HONG MY",
+    zaloContact: "Chuyển khoản xong nhắn Zalo 0905279584 để nhận Mã VIP & 2 sách PDF ngay!",
     isFreeUnit(unitNum) {
       return (unitNum >= 1 && unitNum <= 30) || (unitNum >= 101 && unitNum <= 110);
     }
@@ -2599,6 +2747,42 @@ window.WORKBOOK_UNITS = [{"unit":1,"stage":1,"title":"Colors \u0026 Shapes","slu
     }));
   }
 
+  function buildVietQrUrl(plan) {
+    const isLife = plan === "lifetime";
+    const amount = isLife ? PRO_CONFIG.lifetimeAmount : PRO_CONFIG.annualAmount;
+    const note = isLife ? "TIMTOM TRONDOI" : "TIMTOM 1NAM";
+    return `https://img.vietqr.io/image/${PRO_CONFIG.bankCode}-${PRO_CONFIG.accountNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(PRO_CONFIG.accountName)}`;
+  }
+
+  function copyToClipboard(text, btn) {
+    const orig = btn ? btn.textContent : "";
+    const done = () => {
+      SFX.flip();
+      if (btn) {
+        btn.textContent = "✅ Đã copy!";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      }
+    };
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (_) {}
+      done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
   function openProModal() {
     const root = document.getElementById("modal-root");
     if (!root) return;
@@ -2637,9 +2821,41 @@ window.WORKBOOK_UNITS = [{"unit":1,"stage":1,"title":"Colors \u0026 Shapes","slu
                 </ul>
               </div>
             </div>
-            <div style="padding:10px 12px; border-radius:12px; background:var(--blue-soft); border:1.5px solid var(--blue-border); font-size:0.86rem;">
-              <strong>💳 Cách nhận Mã VIP:</strong> ${esc(PRO_CONFIG.bankHint)}<br/>
-              <span style="color:var(--muted);">${esc(PRO_CONFIG.zaloContact)}</span>
+            <div class="vietqr-card">
+              <div class="vietqr-title">💳 Quét mã VietQR chuyển khoản nhanh</div>
+              <div class="qr-plan-tabs">
+                <button type="button" class="qr-plan-btn active" data-qr-plan="annual">Gói 1 Năm · 299k</button>
+                <button type="button" class="qr-plan-btn" data-qr-plan="lifetime">Trọn Đời · 499k</button>
+              </div>
+              <div class="vietqr-body">
+                <img id="vietqr-img" class="vietqr-img" src="${esc(buildVietQrUrl("annual"))}" alt="VietQR Vietcombank TRAN THI HONG MY" loading="lazy" />
+                <div class="qr-details">
+                  <div class="qr-row"><span>Ngân hàng:</span> <strong>${esc(PRO_CONFIG.bankName)}</strong></div>
+                  <div class="qr-row">
+                    <span>Số tài khoản:</span>
+                    <span class="qr-inline-val">
+                      <code>${esc(PRO_CONFIG.accountNo)}</code>
+                      <button type="button" class="btn-mini-copy" id="copy-stk-btn">📋 Copy STK</button>
+                    </span>
+                  </div>
+                  <div class="qr-row"><span>Chủ TK:</span> <strong>${esc(PRO_CONFIG.accountName)}</strong></div>
+                  <div class="qr-row"><span>Số tiền:</span> <strong id="qr-amount-text" style="color:var(--orange-dark);">299.000đ</strong></div>
+                  <div class="qr-row">
+                    <span>Nội dung CK:</span>
+                    <span class="qr-inline-val">
+                      <code id="qr-note-text">TIMTOM 1NAM + SĐT</code>
+                      <button type="button" class="btn-mini-copy" id="copy-note-btn">📋 Copy</button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="zalo-cta-row">
+                <div class="zalo-cta-text">Chuyển khoản xong gửi ảnh bill qua Zalo để nhận Mã VIP &amp; 2 sách PDF ngay:</div>
+                <div class="zalo-cta-btns">
+                  <a class="btn btn-primary btn-sm" href="${esc(PRO_CONFIG.zaloUrl)}" target="_blank" rel="noopener noreferrer">💬 Nhắn Zalo: ${esc(PRO_CONFIG.zaloPhone)}</a>
+                  <button type="button" class="btn btn-outline btn-sm" id="copy-zalo-btn">📋 Copy SĐT Zalo</button>
+                </div>
+              </div>
             </div>
           `}
           <div style="margin-top:14px;">
@@ -2655,6 +2871,28 @@ window.WORKBOOK_UNITS = [{"unit":1,"stage":1,"title":"Colors \u0026 Shapes","slu
 
     document.getElementById("modal-x").addEventListener("click", closeModal);
     document.getElementById("modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") closeModal(); });
+
+    if (!pro) {
+      let currentPlan = "annual";
+      const qrImg = document.getElementById("vietqr-img");
+      const amountEl = document.getElementById("qr-amount-text");
+      const noteEl = document.getElementById("qr-note-text");
+      const planBtns = root.querySelectorAll("[data-qr-plan]");
+      planBtns.forEach(b => b.addEventListener("click", () => {
+        currentPlan = b.dataset.qrPlan === "lifetime" ? "lifetime" : "annual";
+        planBtns.forEach(x => x.classList.toggle("active", x === b));
+        if (qrImg) qrImg.src = buildVietQrUrl(currentPlan);
+        if (amountEl) amountEl.textContent = currentPlan === "lifetime" ? "499.000đ" : "299.000đ";
+        if (noteEl) noteEl.textContent = currentPlan === "lifetime" ? "TIMTOM TRONDOI + SĐT" : "TIMTOM 1NAM + SĐT";
+        SFX.flip();
+      }));
+      const copyStkBtn = document.getElementById("copy-stk-btn");
+      if (copyStkBtn) copyStkBtn.addEventListener("click", () => copyToClipboard(PRO_CONFIG.accountNo, copyStkBtn));
+      const copyNoteBtn = document.getElementById("copy-note-btn");
+      if (copyNoteBtn) copyNoteBtn.addEventListener("click", () => copyToClipboard(currentPlan === "lifetime" ? "TIMTOM TRONDOI" : "TIMTOM 1NAM", copyNoteBtn));
+      const copyZaloBtn = document.getElementById("copy-zalo-btn");
+      if (copyZaloBtn) copyZaloBtn.addEventListener("click", () => copyToClipboard(PRO_CONFIG.zaloPhone, copyZaloBtn));
+    }
     const btnAct = document.getElementById("vip-activate-btn");
     const inp = document.getElementById("vip-code-input");
     const msg = document.getElementById("vip-msg");
