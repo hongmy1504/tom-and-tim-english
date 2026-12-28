@@ -1,0 +1,18 @@
+{
+  "name": "Tom & Tim English — 150 Units",
+  "short_name": "Tom & Tim",
+  "description": "Interactive 150-unit English workbook (Pre-A1 to Early B2) with audio, games, speaking mic & Boss Quiz.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF9ED",
+  "theme_color": "#232533",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
