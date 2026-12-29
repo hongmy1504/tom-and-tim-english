@@ -2700,10 +2700,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
 
   // ---------- Monetization & VIP Config (Edit contact info anytime!) ----------
   const PRO_CONFIG = {
-    annualPrice: "299.000đ / năm",
-    annualAmount: 299000,
-    lifetimePrice: "499.000đ (Trọn đời)",
-    lifetimeAmount: 499000,
+    annualPrice: "499.000đ / năm",
+    annualAmount: 499000,
     bankCode: "VCB",
     bankName: "Vietcombank",
     accountNo: "0331000401350",
@@ -3697,11 +3695,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     }));
   }
 
-  function buildVietQrUrl(plan) {
-    const isLife = plan === "lifetime";
-    const amount = isLife ? PRO_CONFIG.lifetimeAmount : PRO_CONFIG.annualAmount;
-    const note = isLife ? "TIMTOM TRONDOI" : "TIMTOM 1NAM";
-    return `https://img.vietqr.io/image/${PRO_CONFIG.bankCode}-${PRO_CONFIG.accountNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(PRO_CONFIG.accountName)}`;
+  function buildVietQrUrl() {
+    return `https://img.vietqr.io/image/${PRO_CONFIG.bankCode}-${PRO_CONFIG.accountNo}-compact2.png?amount=${PRO_CONFIG.annualAmount}&addInfo=${encodeURIComponent("TIMTOM 1NAM")}&accountName=${encodeURIComponent(PRO_CONFIG.accountName)}`;
   }
 
   function copyToClipboard(text, btn) {
@@ -3763,7 +3758,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
               </div>
               <div class="pro-box gold">
                 <strong style="color:#b45309;">👑 Gói PRO — ${esc(PRO_CONFIG.annualPrice)}</strong>
-                <div style="font-size:0.8rem; color:#92400e; font-weight:700;">hoặc ${esc(PRO_CONFIG.lifetimePrice)}</div>
+                <div style="font-size:0.8rem; color:#92400e; font-weight:700;">Chỉ ~41.000đ / tháng · Gia hạn hàng năm</div>
                 <ul style="margin:6px 0 0 16px; padding:0;">
                   <li>Mở khóa đủ <strong>150 bài</strong> (Games, Boss Quiz, Mic, Đọc)</li>
                   <li>Tặng kèm <strong>2 sách PDF 611 trang</strong> in tại nhà</li>
@@ -3773,12 +3768,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
             </div>
             <div class="vietqr-card">
               <div class="vietqr-title">💳 Quét mã VietQR chuyển khoản nhanh</div>
-              <div class="qr-plan-tabs">
-                <button type="button" class="qr-plan-btn active" data-qr-plan="annual">Gói 1 Năm · 299k</button>
-                <button type="button" class="qr-plan-btn" data-qr-plan="lifetime">Trọn Đời · 499k</button>
-              </div>
               <div class="vietqr-body">
-                <img id="vietqr-img" class="vietqr-img" src="${esc(buildVietQrUrl("annual"))}" alt="VietQR Vietcombank TRAN THI HONG MY" loading="lazy" />
+                <img id="vietqr-img" class="vietqr-img" src="${esc(buildVietQrUrl())}" alt="VietQR Vietcombank TRAN THI HONG MY" loading="lazy" />
                 <div class="qr-details">
                   <div class="qr-row"><span>Ngân hàng:</span> <strong>${esc(PRO_CONFIG.bankName)}</strong></div>
                   <div class="qr-row">
@@ -3789,7 +3780,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
                     </span>
                   </div>
                   <div class="qr-row"><span>Chủ TK:</span> <strong>${esc(PRO_CONFIG.accountName)}</strong></div>
-                  <div class="qr-row"><span>Số tiền:</span> <strong id="qr-amount-text" style="color:var(--orange-dark);">299.000đ</strong></div>
+                  <div class="qr-row"><span>Số tiền:</span> <strong id="qr-amount-text" style="color:var(--orange-dark);">499.000đ</strong></div>
                   <div class="qr-row">
                     <span>Nội dung CK:</span>
                     <span class="qr-inline-val">
@@ -3823,23 +3814,10 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     document.getElementById("modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") closeModal(); });
 
     if (!pro) {
-      let currentPlan = "annual";
-      const qrImg = document.getElementById("vietqr-img");
-      const amountEl = document.getElementById("qr-amount-text");
-      const noteEl = document.getElementById("qr-note-text");
-      const planBtns = root.querySelectorAll("[data-qr-plan]");
-      planBtns.forEach(b => b.addEventListener("click", () => {
-        currentPlan = b.dataset.qrPlan === "lifetime" ? "lifetime" : "annual";
-        planBtns.forEach(x => x.classList.toggle("active", x === b));
-        if (qrImg) qrImg.src = buildVietQrUrl(currentPlan);
-        if (amountEl) amountEl.textContent = currentPlan === "lifetime" ? "499.000đ" : "299.000đ";
-        if (noteEl) noteEl.textContent = currentPlan === "lifetime" ? "TIMTOM TRONDOI + SĐT" : "TIMTOM 1NAM + SĐT";
-        SFX.flip();
-      }));
       const copyStkBtn = document.getElementById("copy-stk-btn");
       if (copyStkBtn) copyStkBtn.addEventListener("click", () => copyToClipboard(PRO_CONFIG.accountNo, copyStkBtn));
       const copyNoteBtn = document.getElementById("copy-note-btn");
-      if (copyNoteBtn) copyNoteBtn.addEventListener("click", () => copyToClipboard(currentPlan === "lifetime" ? "TIMTOM TRONDOI" : "TIMTOM 1NAM", copyNoteBtn));
+      if (copyNoteBtn) copyNoteBtn.addEventListener("click", () => copyToClipboard("TIMTOM 1NAM", copyNoteBtn));
       const copyZaloBtn = document.getElementById("copy-zalo-btn");
       if (copyZaloBtn) copyZaloBtn.addEventListener("click", () => copyToClipboard(PRO_CONFIG.zaloPhone, copyZaloBtn));
     }
@@ -3851,7 +3829,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       if (!check.valid) {
         SFX.wrong();
         msg.style.color = "#b91c1c";
-        msg.textContent = "❌ Mã VIP chưa đúng. Kiểm tra lại định dạng TT26-XXXX-YYYY hoặc TTLT-XXXX-YYYY nhé!";
+        msg.textContent = "❌ Mã VIP chưa đúng. Kiểm tra lại định dạng TT26-XXXX-YYYY nhé!";
         return;
       }
       state.pro = {
@@ -4293,7 +4271,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       <div class="pro-lock-panel">
         <div style="font-size:2.6rem;">🔒👑</div>
         <h2 style="margin:6px 0 4px; color:var(--orange-dark);">Unit ${u.unit}: ${esc(u.title)} thuộc gói PRO</h2>
-        <p style="margin:0 0 12px; color:var(--muted);">Bạn vẫn xem &amp; nghe <strong>35 từ vựng miễn phí</strong> ở tab <strong>Words</strong>! Mở khóa PRO (${esc(PRO_CONFIG.annualPrice)} hoặc ${esc(PRO_CONFIG.lifetimePrice)}) để mở đủ <strong>150 bài</strong> + nhận 2 sách PDF 611 trang.</p>
+        <p style="margin:0 0 12px; color:var(--muted);">Bạn vẫn xem &amp; nghe <strong>35 từ vựng miễn phí</strong> ở tab <strong>Words</strong>! Mở khóa PRO (${esc(PRO_CONFIG.annualPrice)}) để mở đủ <strong>150 bài</strong> + nhận 2 sách PDF 611 trang.</p>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           <button class="btn btn-orange" id="lock-open-pro">🔑 Nhập Mã VIP / Nâng cấp PRO</button>
           <button class="btn btn-soft-blue" id="lock-go-words">🃏 Xem trước Từ vựng (Free)</button>
