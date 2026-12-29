@@ -2465,6 +2465,156 @@ body {
   .match-col-head { font-size: 0.72rem; padding: 5px 4px; }
 }
 
+/* ---------- Explore Hub & 4 Value Modals ---------- */
+.hub-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.hub-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.84rem;
+  border: 1.5px solid #e7dcc8;
+  box-shadow: 0 3px 10px rgba(120, 90, 40, 0.08);
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+.hub-pill:hover { transform: translateY(-2px); border-color: var(--sky); }
+.hub-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+.modal-card.wide { max-width: 720px; }
+
+.placement-res-box {
+  margin: 10px 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f0fdf4;
+  border: 2px solid var(--green);
+}
+.pl-opts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.phonics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+.phonics-card {
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 1.5px solid var(--blue-border);
+  background: var(--blue-soft);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.phonics-card.digraph {
+  border-color: var(--orange-border);
+  background: var(--orange-soft);
+}
+.phonics-card:hover { transform: translateY(-2px); }
+.ph-letter { font-size: 1.25rem; font-weight: 900; color: var(--blue-dark); }
+.phonics-card.digraph .ph-letter { color: var(--orange-dark); }
+.ph-ipa { font-size: 0.72rem; color: var(--muted); font-weight: 700; display: block; }
+.ph-icon { font-size: 1.65rem; margin: 3px 0; }
+.ph-word { font-size: 0.84rem; font-weight: 800; color: var(--ink); }
+.ph-vi { font-size: 0.72rem; color: var(--green-dark); font-weight: 700; }
+.phonics-quiz-opts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.phonics-q-btn {
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 1.25rem;
+}
+.phonics-q-btn span { font-size: 0.82rem; color: var(--muted); }
+.phonics-q-btn.correct { border-color: var(--green); background: #dcfce7; }
+.phonics-q-btn.wrong { border-color: #ef4444; background: #fee2e2; }
+
+.dict-list { display: flex; flex-direction: column; gap: 7px; max-height: 52vh; overflow-y: auto; }
+.dict-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+}
+.dict-ic { font-size: 1.45rem; flex-shrink: 0; }
+.dict-main { flex: 1; min-width: 0; }
+.dict-actions { display: flex; gap: 5px; flex-shrink: 0; align-items: center; }
+
+.irreg-wrap { max-height: 54vh; overflow-y: auto; border: 1.5px solid #e2e8f0; border-radius: 12px; }
+.irreg-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.irreg-table th, .irreg-table td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+.irreg-table th { background: #eff6ff; color: var(--blue-dark); position: sticky; top: 0; font-weight: 800; }
+
+.parent-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.p-stat-card {
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  text-align: center;
+}
+.p-stat-card strong { display: block; font-size: 1.12rem; color: var(--blue-dark); }
+.p-stat-card span { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+.stage-prog-row { margin-bottom: 7px; }
+
+.cert-canvas-wrap {
+  width: 100%;
+  border-radius: 14px;
+  border: 2px solid #e7dcc8;
+  overflow: hidden;
+  background: #FFF9ED;
+}
+.cert-preview-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 560px) {
+  .hub-pill { font-size: 0.78rem; padding: 7px 11px; }
+  .pl-opts { grid-template-columns: 1fr; }
+  .parent-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .phonics-grid { grid-template-columns: repeat(3, 1fr); }
+  .dict-row { flex-wrap: wrap; }
+  .dict-actions { width: 100%; justify-content: flex-end; }
+}
+
 </style>
 </head>
 <body>
@@ -2647,7 +2797,17 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     ["vocab_core", "vocab_levelup", "vocab_bonus"].forEach(k => {
       (u[k] || []).forEach(v => {
         const key = String(v.word || "").toLowerCase().trim();
-        if (key && !DICT_MAP.has(key)) DICT_MAP.set(key, { word: v.word, ipa: v.ipa || "", vi: v.vi || "" });
+        if (key && !DICT_MAP.has(key)) {
+          DICT_MAP.set(key, {
+            word: v.word,
+            pos: v.pos || "",
+            ipa: v.ipa || "",
+            vi: v.vi || "",
+            icon: v.icon || "📘",
+            example: v.example || "",
+            unit: u.unit
+          });
+        }
       });
     });
   });
@@ -2872,7 +3032,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       missed: [],
       lastUnit: 1,
       pet: { petId: "cat", coins: 0, streak: 0, lastActiveDate: "", owned: ["none"], equipped: "none" },
-      pro: { active: false, code: "", plan: "", activatedAt: "", expiresAt: "" }
+      pro: { active: false, code: "", plan: "", activatedAt: "", expiresAt: "" },
+      studentName: "",
+      placement: null
     };
   }
 
@@ -2887,7 +3049,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
         missed: Array.isArray(parsed.missed) ? parsed.missed : [],
         lastUnit: parsed.lastUnit || 1,
         pet: Object.assign(defaultState().pet, parsed.pet || {}),
-        pro: Object.assign(defaultState().pro, parsed.pro || {})
+        pro: Object.assign(defaultState().pro, parsed.pro || {}),
+        studentName: typeof parsed.studentName === "string" ? parsed.studentName : "",
+        placement: parsed.placement || null
       };
     } catch (_) {
       return defaultState();
@@ -3876,6 +4040,12 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
             <span>⭐ ${stars}/${totalUnits * 5}</span>
           </div>
         </div>
+        <div class="hub-pills">
+          <button type="button" class="hub-pill" id="hub-placement">🎯 Test Đầu Vào${state.placement ? ` <span class="hub-badge">U${state.placement.unit}</span>` : ""}</button>
+          <button type="button" class="hub-pill" id="hub-phonics">🔤 Phonics A–Z</button>
+          <button type="button" class="hub-pill" id="hub-tools">📖 Từ điển &amp; V1-V2-V3</button>
+          <button type="button" class="hub-pill" id="hub-parent">📊 Phụ Huynh &amp; Bằng Khen</button>
+        </div>
       </section>
 
       ${showPwaBar ? `
@@ -3922,6 +4092,14 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
 
     const contBtn = document.getElementById("btn-continue");
     if (contBtn) contBtn.addEventListener("click", () => openUnit(resumeNum));
+    const hubPlace = document.getElementById("hub-placement");
+    if (hubPlace) hubPlace.addEventListener("click", openPlacementModal);
+    const hubPh = document.getElementById("hub-phonics");
+    if (hubPh) hubPh.addEventListener("click", openPhonicsModal);
+    const hubTools = document.getElementById("hub-tools");
+    if (hubTools) hubTools.addEventListener("click", openToolsModal);
+    const hubPar = document.getElementById("hub-parent");
+    if (hubPar) hubPar.addEventListener("click", openParentModal);
     const pwaHide = document.getElementById("btn-pwa-hide");
     if (pwaHide) pwaHide.addEventListener("click", () => { pwaDismissed = true; renderHome(); });
     const pwaInst = document.getElementById("btn-pwa-install");
@@ -6534,6 +6712,563 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
       }
       renderBossTab(u, container);
     });
+  }
+
+  // ---------- EXPLORE HUB MODALS: PLACEMENT, PHONICS, DICT/IRREG, PARENT/CERT ----------
+  const PLACEMENT_QS = [
+    { lvl: "Stage 1 · Pre-A1", q: "It is ____ orange star.", opts: ["a", "an", "are", "am"], ans: 1 },
+    { lvl: "Stage 1 · Pre-A1", q: "What color is the sky on a sunny day?", opts: ["Square", "Happy", "Blue", "Seven"], ans: 2 },
+    { lvl: "Stage 1 · Pre-A1", q: "Tom and Tim ____ good friends.", opts: ["is", "am", "be", "are"], ans: 3 },
+    { lvl: "Stage 2 · A1", q: "Look! Maya ____ her bike right now.", opts: ["rides", "is riding", "ride", "rode"], ans: 1 },
+    { lvl: "Stage 2 · A1", q: "This storybook is ____ than that one.", opts: ["funny", "more funny", "funnier", "the funniest"], ans: 2 },
+    { lvl: "Stage 3 · A2", q: "Yesterday, we ____ to the museum by bus.", opts: ["go", "went", "gone", "going"], ans: 1 },
+    { lvl: "Stage 3 · A2", q: "She has lived in Da Nang ____ 2020.", opts: ["for", "since", "at", "from"], ans: 1 },
+    { lvl: "Stage 3 · A2", q: "If it rains tomorrow, we ____ stay inside.", opts: ["will", "would", "did", "were"], ans: 0 },
+    { lvl: "Stage 4 · Early B1", q: "The ancient temple ____ by travelers from all over the world.", opts: ["visits", "is visited", "visited", "visiting"], ans: 1 },
+    { lvl: "Stage 4 · Early B1", q: "If I ____ you, I would bring a warm jacket.", opts: ["am", "was", "were", "will be"], ans: 2 },
+    { lvl: "Stage 5 · Full B1", q: "My hands are dirty because I ____ in the garden all morning.", opts: ["have worked", "worked", "have been working", "am work"], ans: 2 },
+    { lvl: "Stage 5 · Full B1", q: "When we reached the station, the train ____ already.", opts: ["left", "has left", "had left", "was leaving"], ans: 2 },
+    { lvl: "Stage 5 · Full B1", q: "He really looks forward to ____ his cousins next week.", opts: ["meet", "meeting", "met", "meets"], ans: 1 },
+    { lvl: "Stage 6 · Early B2", q: "Had she studied harder, she ____ the scholarship.", opts: ["would win", "won", "would have won", "will win"], ans: 2 },
+    { lvl: "Stage 6 · Early B2", q: "Never ____ such an inspiring science presentation before.", opts: ["I have seen", "have I seen", "I saw", "did I saw"], ans: 1 }
+  ];
+
+  function calcPlacement(score) {
+    if (score <= 3) return { level: "Stage 1 · Pre-A1", desc: "Bé mới làm quen tiếng Anh — bắt đầu thật vui từ bài 1 nhé!", unit: 1 };
+    if (score <= 6) return { level: "Stage 2 · A1 Starter", desc: "Bé đã có nền tảng cơ bản — bắt đầu từ Stage 2 để đi nhanh hơn!", unit: 26 };
+    if (score <= 9) return { level: "Stage 3 · A2 Flyers", desc: "Khá tốt rồi! Bé sẵn sàng luyện thì Quá khứ, Tương lai & Hiện tại hoàn thành.", unit: 51 };
+    if (score <= 11) return { level: "Stage 4 · Early B1", desc: "Rất ổn! Bé sẵn sàng chinh phục Bị động, Điều kiện & Tường thuật.", unit: 76 };
+    if (score <= 13) return { level: "Stage 5 · Full B1 (Book 2)", desc: "Xuất sắc! Bé có thể vào thẳng Book 2 (B1 Master → B2)!", unit: 101 };
+    return { level: "Stage 6 · Bridge B2 (Book 2)", desc: "Siêu đỉnh! Bé vào thẳng chặng nâng cao cuối cùng (Unit 126–150)!", unit: 126 };
+  }
+
+  function openPlacementModal() {
+    const root = document.getElementById("modal-root");
+    if (!root) return;
+    let idx = 0, score = 0, done = false;
+
+    const draw = () => {
+      if (done) {
+        const res = calcPlacement(score);
+        state.placement = { score, level: res.level, unit: res.unit, date: todayISO() };
+        saveState();
+        SFX.win(); fireConfetti();
+        root.innerHTML = `
+          <div class="modal-backdrop" id="modal-bg">
+            <div class="modal-card wide" style="text-align:center;">
+              <button class="modal-close" id="modal-x" aria-label="Close">✕</button>
+              <div style="font-size:3rem;">🎉🏆</div>
+              <h2 style="margin:6px 0; color:var(--orange-dark);">Kết quả Test Đầu Vào</h2>
+              <div style="font-size:1.45rem; font-weight:900; color:var(--blue-dark); margin:4px 0;">${score} / 15 điểm</div>
+              <div class="placement-res-box">
+                <div style="font-size:1.1rem; font-weight:900; color:var(--green-dark);">✨ Trình độ gợi ý: ${esc(res.level)}</div>
+                <p style="margin:6px 0 0; color:var(--ink); font-size:0.94rem;">${esc(res.desc)}</p>
+              </div>
+              <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+                <button type="button" class="btn btn-green" id="pl-go">🚀 Bắt đầu học ngay từ Unit ${res.unit}</button>
+                <button type="button" class="btn btn-ghost" id="pl-retry">🔁 Làm lại test</button>
+              </div>
+            </div>
+          </div>`;
+        document.getElementById("modal-x").addEventListener("click", () => { closeModal(); renderHome(); });
+        document.getElementById("modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") { closeModal(); renderHome(); } });
+        document.getElementById("pl-go").addEventListener("click", () => { closeModal(); openUnit(res.unit); });
+        document.getElementById("pl-retry").addEventListener("click", () => { idx = 0; score = 0; done = false; draw(); });
+        return;
+      }
+
+      const q = PLACEMENT_QS[idx];
+      const pct = Math.round(((idx) / PLACEMENT_QS.length) * 100);
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-card wide">
+            <button class="modal-close" id="modal-x" aria-label="Close">✕</button>
+            <h2 style="margin:0; color:var(--blue-dark);">🎯 Test Trình Độ Đầu Vào (15 câu)</h2>
+            <p style="margin:4px 0 10px; font-size:0.86rem; color:var(--muted);">Chọn đáp án đúng nhất để web gợi ý đúng Unit cho bé!</p>
+            <div class="wb-progress-bar">
+              <span>Câu ${idx + 1} / 15</span>
+              <span class="badge-vip-mini">${esc(q.lvl)}</span>
+              <button type="button" class="mini-action" id="pl-hear">🔊 Nghe câu</button>
+            </div>
+            <div class="wb-score-bar" style="margin-bottom:14px;"><div class="wb-score-fill" style="width:${pct}%;"></div></div>
+            <div style="font-size:1.12rem; font-weight:800; margin-bottom:12px; line-height:1.45;">${esc(q.q)}</div>
+            <div class="pl-opts">
+              ${q.opts.map((op, oi) => `<button type="button" class="mc-opt pl-opt" data-poi="${oi}"><strong>${"ABCD"[oi]}.</strong> ${esc(op)}</button>`).join("")}
+            </div>
+            ${idx === 0 && state.placement ? `<div style="margin-top:12px; font-size:0.84rem; color:var(--muted);">Lần trước (${esc(state.placement.date)}): <strong>${state.placement.score}/15</strong> → <strong>${esc(state.placement.level)} (Unit ${state.placement.unit})</strong></div>` : ""}
+          </div>
+        </div>`;
+      document.getElementById("modal-x").addEventListener("click", closeModal);
+      document.getElementById("modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") closeModal(); });
+      document.getElementById("pl-hear").addEventListener("click", () => Speech.speak(q.q.replace(/_{2,}/g, "blank")));
+      root.querySelectorAll("[data-poi]").forEach(btn => btn.addEventListener("click", () => {
+        const picked = parseInt(btn.dataset.poi, 10);
+        if (picked === q.ans) { score++; SFX.correct(); }
+        else SFX.wrong();
+        if (idx + 1 >= PLACEMENT_QS.length) done = true;
+        else idx++;
+        draw();
+      }));
+    };
+    draw();
+  }
+
+  const PHONICS_AZ = [
+    ["A", "/æ/", "🍎", "apple", "quả táo"], ["B", "/b/", "🐻", "bear", "con gấu"],
+    ["C", "/k/", "🐱", "cat", "con mèo"], ["D", "/d/", "🐶", "dog", "con chó"],
+    ["E", "/e/", "🥚", "egg", "quả trứng"], ["F", "/f/", "🐟", "fish", "con cá"],
+    ["G", "/ɡ/", "🐐", "goat", "con dê"], ["H", "/h/", "🎩", "hat", "cái mũ"],
+    ["I", "/ɪ/", "🍦", "igloo", "lều tuyết"], ["J", "/dʒ/", "🧃", "juice", "nước ép"],
+    ["K", "/k/", "🪁", "kite", "con diều"], ["L", "/l/", "🦁", "lion", "sư tử"],
+    ["M", "/m/", "🌙", "moon", "mặt trăng"], ["N", "/n/", "🪹", "nest", "tổ chim"],
+    ["O", "/ɑː/", "🐙", "octopus", "bạch tuộc"], ["P", "/p/", "🐧", "penguin", "chim cánh cụt"],
+    ["Q", "/kw/", "👑", "queen", "nữ hoàng"], ["R", "/r/", "🌈", "rainbow", "cầu vồng"],
+    ["S", "/s/", "☀️", "sun", "mặt trời"], ["T", "/t/", "🐢", "turtle", "con rùa"],
+    ["U", "/ʌ/", "☂️", "umbrella", "cái ô"], ["V", "/v/", "🎻", "violin", "đàn vĩ cầm"],
+    ["W", "/w/", "🐋", "whale", "cá voi"], ["X", "/ks/", "📦", "box", "cái hộp"],
+    ["Y", "/j/", "🪀", "yo-yo", "con quay"], ["Z", "/z/", "🦓", "zebra", "ngựa vằn"]
+  ];
+
+  const PHONICS_DIGRAPHS = [
+    ["sh", "/ʃ/", "🚢", "ship", "con tàu"], ["ch", "/tʃ/", "🪑", "chair", "cái ghế"],
+    ["th", "/θ/", "3️⃣", "three", "số ba"], ["ph", "/f/", "📱", "phone", "điện thoại"],
+    ["wh", "/w/", "🐋", "whale", "cá voi"], ["ck", "/k/", "🦆", "duck", "con vịt"],
+    ["ee", "/iː/", "🐝", "bee", "con ong"], ["oo", "/uː/", "🌙", "moon", "mặt trăng"],
+    ["ai", "/eɪ/", "🌧️", "rain", "cơn mưa"], ["oa", "/oʊ/", "⛵", "boat", "thuyền"],
+    ["ar", "/ɑːr/", "🚗", "car", "xe hơi"], ["or", "/ɔːr/", "🍴", "fork", "cái nĩa"],
+    ["ou", "/aʊ/", "🏠", "house", "ngôi nhà"], ["igh", "/aɪ/", "🌃", "night", "ban đêm"]
+  ];
+
+  function openPhonicsModal() {
+    const root = document.getElementById("modal-root");
+    if (!root) return;
+    let tab = "az";
+    let quiz = null;
+    const startQuiz = () => {
+      const pool = [...PHONICS_AZ, ...PHONICS_DIGRAPHS];
+      const chosen = shuffle(pool).slice(0, 10);
+      quiz = {
+        qs: chosen.map(it => {
+          const dist = shuffle(pool.filter(x => x[0] !== it[0])).slice(0, 3);
+          return { target: it, opts: shuffle([it, ...dist]) };
+        }),
+        idx: 0, score: 0, picked: null, done: false
+      };
+    };
+
+    const draw = () => {
+      let body = "";
+      if (tab === "az" || tab === "digraph") {
+        const list = tab === "az" ? PHONICS_AZ : PHONICS_DIGRAPHS;
+        body = `
+          <p style="margin:0 0 8px; font-size:0.86rem; color:var(--muted);">Chạm từng thẻ để nghe phát âm chữ cái &amp; từ ví dụ!</p>
+          <div class="phonics-grid">
+            ${list.map((it, i) => `
+              <button type="button" class="phonics-card ${tab === "digraph" ? "digraph" : ""}" data-ph="${i}">
+                <div class="ph-letter">${esc(it[0])} <span class="ph-ipa">${esc(it[1])}</span></div>
+                <div class="ph-icon">${esc(it[2])}</div>
+                <div class="ph-word">${esc(it[3])}</div>
+                <div class="ph-vi">${esc(it[4])}</div>
+              </button>`).join("")}
+          </div>`;
+      } else {
+        if (!quiz) startQuiz();
+        if (quiz.done) {
+          body = `
+            <div class="panel ${quiz.score >= 7 ? "green" : "orange"}" style="text-align:center;">
+              <div style="font-size:2.6rem;">${quiz.score >= 7 ? "🎉🏅" : "💪"}</div>
+              <h3 style="margin:6px 0;">Điểm Nghe Âm: ${quiz.score} / 10</h3>
+              <p style="margin:0 0 10px; font-size:0.9rem;">${quiz.score >= 7 ? "Tai nghe siêu thính! (+10🪙)" : "Nghe lại bảng chữ cái & thử lại nhé!"}</p>
+              <button type="button" class="btn btn-primary btn-sm" id="ph-retry">🔁 Chơi lại</button>
+            </div>`;
+        } else {
+          const cur = quiz.qs[quiz.idx];
+          body = `
+            <div class="panel blue" style="text-align:center;">
+              <div style="font-weight:800; color:var(--blue-dark); margin-bottom:6px;">Câu ${quiz.idx + 1} / 10 · Điểm: ${quiz.score}</div>
+              <button type="button" class="btn btn-orange" id="ph-hear">🔊 Nghe âm &amp; từ</button>
+              <div class="phonics-quiz-opts">
+                ${cur.opts.map(op => {
+                  let cls = "";
+                  if (quiz.picked !== null) {
+                    if (op[0] === cur.target[0]) cls = "correct";
+                    else if (op[0] === quiz.picked) cls = "wrong";
+                  }
+                  return `<button type="button" class="phonics-q-btn ${cls}" data-pq="${esc(op[0])}" ${quiz.picked !== null ? "disabled" : ""}><strong>${esc(op[0])}</strong><span>${esc(op[1])}</span></button>`;
+                }).join("")}
+              </div>
+              ${quiz.picked !== null ? `
+                <div style="margin-top:10px;">
+                  <div style="font-weight:800; margin-bottom:6px;">${cur.target[2]} <strong>${esc(cur.target[3])}</strong> (${esc(cur.target[4])})</div>
+                  <button type="button" class="btn btn-primary btn-sm" id="ph-next">${quiz.idx + 1 >= 10 ? "🏁 Xem điểm" : "Câu tiếp →"}</button>
+                </div>` : ""}
+            </div>`;
+        }
+      }
+
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-card wide">
+            <button class="modal-close" id="modal-x" aria-label="Close">✕</button>
+            <h2 style="margin:0 0 8px; color:var(--blue-dark);">🔤 Góc Phonics A–Z &amp; Âm Ghép</h2>
+            <div class="wb-sub-tabs">
+              <button type="button" class="wb-sub-btn ${tab === "az" ? "active" : ""}" data-phtab="az">🔤 Chữ cái A–Z (26)</button>
+              <button type="button" class="wb-sub-btn ${tab === "digraph" ? "active" : ""}" data-phtab="digraph">✨ Âm ghép (14)</button>
+              <button type="button" class="wb-sub-btn ${tab === "quiz" ? "active" : ""}" data-phtab="quiz">🎯 Nghe &amp; Chọn âm</button>
+            </div>
+            ${body}
+          </div>
+        </div>`;
+
+      document.getElementById("modal-x").addEventListener("click", closeModal);
+      document.getElementById("modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") closeModal(); });
+      root.querySelectorAll("[data-phtab]").forEach(b => b.addEventListener("click", () => {
+        Speech.stop();
+        tab = b.dataset.phtab;
+        if (tab === "quiz" && !quiz) startQuiz();
+        draw();
+        if (tab === "quiz" && quiz && !quiz.done) Speech.speak(quiz.qs[quiz.idx].target[3]);
+      }));
+      root.querySelectorAll("[data-ph]").forEach(b => b.addEventListener("click", () => {
+        const list = tab === "az" ? PHONICS_AZ : PHONICS_DIGRAPHS;
+        const it = list[parseInt(b.dataset.ph, 10)];
+        Speech.speak(`${it[0]}, ${it[3]}`);
+        SFX.flip();
+      }));
+      const phHear = document.getElementById("ph-hear");
+      if (phHear) phHear.addEventListener("click", () => Speech.speak(quiz.qs[quiz.idx].target[3]));
+      root.querySelectorAll("[data-pq]").forEach(b => b.addEventListener("click", () => {
+        if (quiz.picked !== null) return;
+        quiz.picked = b.dataset.pq;
+        if (quiz.picked === quiz.qs[quiz.idx].target[0]) { quiz.score++; SFX.correct(); }
+        else SFX.wrong();
+        draw();
+      }));
+      const phNext = document.getElementById("ph-next");
+      if (phNext) phNext.addEventListener("click", () => {
+        if (quiz.idx + 1 >= 10) {
+          quiz.done = true;
+          if (quiz.score >= 7) { recordActivity(10); SFX.win(); fireConfetti(); }
+          draw();
+        } else {
+          quiz.idx++; quiz.picked = null;
+          draw();
+          Speech.speak(quiz.qs[quiz.idx].target[3]);
+        }
+      });
+      const phRetry = document.getElementById("ph-retry");
+      if (phRetry) phRetry.addEventListener("click", () => { startQuiz(); draw(); Speech.speak(quiz.qs[0].target[3]); });
+    };
+    draw();
+  }
+
+  const IRREG_VERBS = [
+    ["be", "was / were", "been", "thì, là, ở"], ["become", "became", "become", "trở nên"],
+    ["begin", "began", "begun", "bắt đầu"], ["break", "broke", "broken", "làm vỡ"],
+    ["bring", "brought", "brought", "mang đến"], ["build", "built", "built", "xây dựng"],
+    ["buy", "bought", "bought", "mua"], ["catch", "caught", "caught", "bắt, chụp"],
+    ["choose", "chose", "chosen", "chọn"], ["come", "came", "come", "đến"],
+    ["cost", "cost", "cost", "có giá"], ["cut", "cut", "cut", "cắt"],
+    ["do", "did", "done", "làm"], ["draw", "drew", "drawn", "vẽ"],
+    ["drink", "drank", "drunk", "uống"], ["drive", "drove", "driven", "lái xe"],
+    ["eat", "ate", "eaten", "ăn"], ["fall", "fell", "fallen", "ngã, rơi"],
+    ["feel", "felt", "felt", "cảm thấy"], ["find", "found", "found", "tìm thấy"],
+    ["fly", "flew", "flown", "bay"], ["forget", "forgot", "forgotten", "quên"],
+    ["get", "got", "got / gotten", "nhận, được"], ["give", "gave", "given", "cho, tặng"],
+    ["go", "went", "gone", "đi"], ["grow", "grew", "grown", "lớn lên, trồng"],
+    ["have", "had", "had", "có"], ["hear", "heard", "heard", "nghe"],
+    ["hide", "hid", "hidden", "trốn, giấu"], ["hold", "held", "held", "cầm, nắm"],
+    ["keep", "kept", "kept", "giữ"], ["know", "knew", "known", "biết"],
+    ["learn", "learnt / learned", "learnt / learned", "học"], ["leave", "left", "left", "rời đi"],
+    ["lose", "lost", "lost", "làm mất, thua"], ["make", "made", "made", "làm, tạo ra"],
+    ["meet", "met", "met", "gặp gỡ"], ["pay", "paid", "paid", "trả tiền"],
+    ["put", "put", "put", "đặt, để"], ["read", "read (/red/)", "read (/red/)", "đọc"],
+    ["ride", "rode", "ridden", "cưỡi, đạp xe"], ["ring", "rang", "rung", "reo chuông"],
+    ["run", "ran", "run", "chạy"], ["say", "said", "said", "nói"],
+    ["see", "saw", "seen", "nhìn thấy"], ["sell", "sold", "sold", "bán"],
+    ["send", "sent", "sent", "gửi"], ["sing", "sang", "sung", "hát"],
+    ["sit", "sat", "sat", "ngồi"], ["sleep", "slept", "slept", "ngủ"],
+    ["speak", "spoke", "spoken", "nói chuyện"], ["spend", "spent", "spent", "tiêu, dành"],
+    ["stand", "stood", "stood", "đứng"], ["swim", "swam", "swum", "bơi"],
+    ["take", "took", "taken", "lấy, mang"], ["teach", "taught", "taught", "dạy"],
+    ["tell", "told", "told", "kể, bảo"], ["think", "thought", "thought", "nghĩ"],
+    ["understand", "understood", "understood", "hiểu"], ["wear", "wore", "worn", "mặc, đội"],
+    ["win", "won", "won", "thắng"], ["write", "wrote", "written", "viết"]
+  ];
+
+  function openToolsModal() {
+    const root = document.getElementById("modal-root");
+    if (!root) return;
+    let tab = "dict", q = "";
+    const allDict = Array.from(DICT_MAP.values());
+
+    const renderBody = () => {
+      const host = document.getElementById("tools-body");
+      if (!host) return;
+      const ql = q.trim().toLowerCase();
+      if (tab === "dict") {
+        const matches = (ql ? allDict.filter(e => e.word.toLowerCase().includes(ql) || e.vi.toLowerCase().includes(ql)) : allDict).slice(0, 40);
+        host.innerHTML = matches.length ? `
+          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">Hiển thị ${matches.length}${ql ? " kết quả phù hợp" : ` / ${allDict.length} từ`} (gõ để lọc nhanh Anh ↔ Việt)</div>
+          <div class="dict-list">
+            ${matches.map(e => `
+              <div class="dict-row">
+                <div class="dict-ic">${esc(e.icon)}</div>
+                <div class="dict-main">
+                  <div><strong>${esc(e.word)}</strong> <span style="color:var(--muted); font-size:0.82rem;">(${esc(e.pos)}) ${esc(e.ipa)}</span></div>
+                  <div style="color:var(--green-dark); font-weight:700; font-size:0.88rem;">${esc(e.vi)}</div>
+                  ${e.example ? `<div style="color:#475569; font-size:0.82rem; font-style:italic;">"${esc(e.example)}"</div>` : ""}
+                </div>
+                <div class="dict-actions">
+                  <button type="button" class="mini-action" data-dsay="${esc(e.word)}">🔊</button>
+                  <button type="button" class="btn btn-soft-blue btn-sm" data-djump="${e.unit}">U${e.unit} →</button>
+                </div>
+              </div>`).join("")}
+          </div>` : `<div style="text-align:center; padding:18px; color:var(--muted);">Không tìm thấy từ "<strong>${esc(q)}</strong>".</div>`;
+        host.querySelectorAll("[data-dsay]").forEach(b => b.addEventListener("click", () => Speech.speak(b.dataset.dsay)));
+        host.querySelectorAll("[data-djump]").forEach(b => b.addEventListener("click", () => { closeModal(); openUnit(parseInt(b.dataset.djump, 10)); }));
+      } else {
+        const rows = ql ? IRREG_VERBS.filter(v => v.some(c => c.toLowerCase().includes(ql))) : IRREG_VERBS;
+        host.innerHTML = `
+          <div class="irreg-wrap">
+            <table class="irreg-table">
+              <thead><tr><th>V1</th><th>V2 (Past)</th><th>V3 (P.P.)</th><th>Nghĩa</th><th>🔊</th></tr></thead>
+              <tbody>
+                ${rows.map(v => `
+                  <tr>
+                    <td><strong>${esc(v[0])}</strong></td>
+                    <td>${esc(v[1])}</td>
+                    <td>${esc(v[2])}</td>
+                    <td>${esc(v[3])}</td>
+                    <td><button type="button" class="mini-action" data-vsay="${esc(v[0].split(" ")[0])}, ${esc(v[1].split(" ")[0])}, ${esc(v[2].split(" ")[0])}">🔊</button></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>`;
+        host.querySelectorAll("[data-vsay]").forEach(b => b.addEventListener("click", () => Speech.speak(b.dataset.vsay)));
+      }
+    };
+
+    const drawShell = () => {
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-card wide">
+            <button class="modal-close" id="modal-x" aria-label="Close">✕</button>
+            <h2 style="margin:0 0 8px; color:var(--blue-dark);">📖 Từ điển &amp; Động từ Bất quy tắc</h2>
+            <div class="wb-sub-tabs">
+              <button type="button" class="wb-sub-btn ${tab === "dict" ? "active" : ""}" data-ttab="dict">📖 Từ điển (${allDict.length} từ)</button>
+              <button type="button" class="wb-sub-btn ${tab === "irreg" ? "active" : ""}" data-ttab="irreg">📋 Bất quy tắc (${IRREG_VERBS.length} từ)</button>
+            </div>
+            <input type="search" id="tools-search" class="wb-text-input" style="margin:0 0 10px;" placeholder="${tab === "dict" ? "🔍 Tra tiếng Anh hoặc tiếng Việt (vd: apple, mèo, school)..." : "🔍 Tìm động từ (vd: go, eat, đi)..."}" value="${esc(q)}" />
+            <div id="tools-body"></div>
+          </div>
+        </div>`;
+      document.getElementById("modal-x").addEventListener("click", closeModal);
+      document.getElementById("modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") closeModal(); });
+      root.querySelectorAll("[data-ttab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.ttab; drawShell(); }));
+      document.getElementById("tools-search").addEventListener("input", e => { q = e.target.value; renderBody(); });
+      renderBody();
+    };
+    drawShell();
+  }
+
+  function openParentModal() {
+    const root = document.getElementById("modal-root");
+    if (!root) return;
+    let tab = "report";
+    let milestone = "Stage 1 · Pre-A1 (Units 1–25)";
+    const milestones = [
+      "Starter Explorer · 10 Units",
+      "Stage 1 · Pre-A1 (Units 1–25)",
+      "Stage 2 · A1 Starter (Units 26–50)",
+      "Stage 3 · A2 Flyers (Units 51–75)",
+      "Stage 4 · Early B1 (Units 76–100)",
+      "Stage 5 · Full B1 (Units 101–125)",
+      "Stage 6 · Early B2 (Units 126–150)",
+      "Grand Master · Full 150 Units"
+    ];
+
+    const renderCertCanvas = () => {
+      const canvas = document.getElementById("cert-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const { stars, learned, started } = getTotalStats();
+      const sName = (state.studentName || "").trim() || "Super Learner";
+
+      ctx.fillStyle = "#FFF9ED";
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 18;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+      ctx.strokeStyle = "#2563eb";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+
+      ctx.fillStyle = "#ea580c";
+      ctx.font = "bold 28px Segoe UI, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("★  TIM & TOM ENGLISH  ★", W / 2, 130);
+
+      ctx.fillStyle = "#1e3a8a";
+      ctx.font = "900 58px Georgia, serif";
+      ctx.fillText("CERTIFICATE", W / 2, 225);
+      ctx.fillStyle = "#475569";
+      ctx.font = "bold 24px Segoe UI, Arial, sans-serif";
+      ctx.fillText("OF ACHIEVEMENT", W / 2, 268);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "italic 24px Georgia, serif";
+      ctx.fillText("This certificate is proudly awarded to", W / 2, 340);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 62px Georgia, serif";
+      ctx.fillText(sName, W / 2, 430);
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 260, 452);
+      ctx.lineTo(W / 2 + 260, 452);
+      ctx.stroke();
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "24px Segoe UI, Arial, sans-serif";
+      ctx.fillText("for completing", W / 2, 505);
+
+      ctx.fillStyle = "#15803d";
+      ctx.font = "bold 36px Segoe UI, Arial, sans-serif";
+      ctx.fillText(milestone, W / 2, 562);
+
+      ctx.fillStyle = "#eff6ff";
+      ctx.fillRect(190, 610, W - 380, 74);
+      ctx.strokeStyle = "#93c5fd";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(190, 610, W - 380, 74);
+      ctx.fillStyle = "#1e40af";
+      ctx.font = "bold 24px Segoe UI, Arial, sans-serif";
+      ctx.fillText(`⭐ ${stars} Stars   ·   📚 ${learned} Words   ·   📖 ${started} Units   ·   🔥 ${state.pet.streak || 0}d Streak`, W / 2, 656);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "20px Segoe UI, Arial, sans-serif";
+      ctx.fillText(`Awarded on ${todayISO()}`, 290, 755);
+      ctx.fillStyle = "#1e3a8a";
+      ctx.font = "bold 22px Georgia, serif";
+      ctx.fillText("Tim & Tom English Academy", W - 290, 755);
+    };
+
+    const draw = () => {
+      const { stars, learned, started } = getTotalStats();
+      const wbTotals = [];
+      UNITS.forEach(u => {
+        const sc = state.units[u.unit]?.wbScores;
+        if (!sc) return;
+        const t = (sc.a || 0) + (sc.b || 0) + (sc.c || 0) + (sc.d || 0) + (sc.e || 0) + (sc.f || 0);
+        if (t > 0) wbTotals.push(t);
+      });
+      const avgWb = wbTotals.length ? Math.round(wbTotals.reduce((a, b) => a + b, 0) / wbTotals.length) : 0;
+
+      let body = "";
+      if (tab === "report") {
+        const stageBars = STAGES.map(st => {
+          const sUnits = UNITS.filter(u => u.stage === st.id);
+          if (!sUnits.length) return "";
+          const sStars = sUnits.reduce((a, u) => a + getUnitStars(u.unit), 0);
+          const maxStars = sUnits.length * 5;
+          const pct = Math.round((sStars / maxStars) * 100);
+          return `
+            <div class="stage-prog-row">
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:800;">
+                <span>${esc(st.label)}</span>
+                <span>⭐ ${sStars}/${maxStars} (${pct}%)</span>
+              </div>
+              <div class="wb-score-bar"><div class="wb-score-fill" style="width:${pct}%;"></div></div>
+            </div>`;
+        }).join("");
+
+        body = `
+          <div style="margin-bottom:10px;">
+            <label style="font-size:0.84rem; font-weight:800;">Tên của bé (hiện trên Bằng Khen):</label>
+            <input type="text" id="par-name" class="wb-text-input" placeholder="Ví dụ: Nguyễn Minh Anh" value="${esc(state.studentName || "")}" />
+          </div>
+          <div class="parent-stats-grid">
+            <div class="p-stat-card"><strong>${learned}</strong><span>Từ đã học</span></div>
+            <div class="p-stat-card"><strong>${started} / 150</strong><span>Bài đã mở</span></div>
+            <div class="p-stat-card"><strong>⭐ ${stars}</strong><span>Tổng sao</span></div>
+            <div class="p-stat-card"><strong>${wbTotals.length ? `${avgWb}/60` : "—"}</strong><span>Điểm TB bài tập</span></div>
+          </div>
+          <div style="margin:12px 0;">
+            <div style="font-weight:900; font-size:0.9rem; margin-bottom:6px; color:var(--blue-dark);">Tiến độ từng Stage (1–6):</div>
+            ${stageBars}
+          </div>
+          ${state.missed.length ? `
+            <div class="model-ans-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span>🔥 Có <strong>${state.missed.length} từ</strong> bé cần ôn lại thêm!</span>
+              <button type="button" class="btn btn-orange btn-sm" id="par-review">🧠 Ôn tập ngay →</button>
+            </div>` : ""}
+          <p style="font-size:0.78rem; color:var(--muted); margin:10px 0 0;">💡 Lưu ý cho phụ huynh: tiến độ &amp; Mã VIP lưu trực tiếp trên trình duyệt máy này để học nhanh offline và bảo mật tuyệt đối. Nếu đổi máy, vui lòng dùng nút <strong>Backup Progress / Restore</strong> ở cuối Trang chủ.</p>`;
+      } else {
+        body = `
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+            <div>
+              <label style="font-size:0.8rem; font-weight:800;">Tên của bé:</label>
+              <input type="text" id="cert-name" class="wb-text-input" placeholder="Super Learner" value="${esc(state.studentName || "")}" />
+            </div>
+            <div>
+              <label style="font-size:0.8rem; font-weight:800;">Danh hiệu:</label>
+              <select id="cert-ms" class="wb-text-input">
+                ${milestones.map(m => `<option value="${esc(m)}" ${m === milestone ? "selected" : ""}>${esc(m)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="cert-canvas-wrap">
+            <canvas id="cert-canvas" class="cert-preview-canvas" width="1200" height="850"></canvas>
+          </div>
+          <div style="margin-top:10px; text-align:center;">
+            <button type="button" class="btn btn-green" id="cert-dl">💾 Tải ảnh Bằng Khen PNG (Khoe Zalo / Facebook)</button>
+          </div>`;
+      }
+
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-card wide">
+            <button class="modal-close" id="modal-x" aria-label="Close">✕</button>
+            <h2 style="margin:0 0 8px; color:var(--orange-dark);">📊 Góc Phụ Huynh &amp; Bằng Khen</h2>
+            <div class="wb-sub-tabs">
+              <button type="button" class="wb-sub-btn ${tab === "report" ? "active" : ""}" data-partab="report">📊 Báo cáo học tập</button>
+              <button type="button" class="wb-sub-btn ${tab === "cert" ? "active" : ""}" data-partab="cert">🏅 Tải Bằng Khen PNG</button>
+            </div>
+            ${body}
+          </div>
+        </div>`;
+
+      document.getElementById("modal-x").addEventListener("click", closeModal);
+      document.getElementById("modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") closeModal(); });
+      root.querySelectorAll("[data-partab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.partab; draw(); }));
+
+      const pName = document.getElementById("par-name");
+      if (pName) pName.addEventListener("input", () => { state.studentName = pName.value; saveState(); });
+      const pRev = document.getElementById("par-review");
+      if (pRev) pRev.addEventListener("click", () => { closeModal(); startReviewSession(); });
+
+      const cName = document.getElementById("cert-name");
+      const cMs = document.getElementById("cert-ms");
+      const cDl = document.getElementById("cert-dl");
+      if (cName && cMs) {
+        renderCertCanvas();
+        cName.addEventListener("input", () => { state.studentName = cName.value; saveState(); renderCertCanvas(); });
+        cMs.addEventListener("change", () => { milestone = cMs.value; renderCertCanvas(); });
+        cDl.addEventListener("click", () => {
+          const cv = document.getElementById("cert-canvas");
+          const safe = ((state.studentName || "Super_Learner").trim().replace(/[^A-Za-z0-9_-]+/g, "_")) || "Super_Learner";
+          const a = document.createElement("a");
+          a.download = `Tim_Tom_Certificate_${safe}.png`;
+          a.href = cv.toDataURL("image/png");
+          a.click();
+          SFX.win(); fireConfetti();
+        });
+      }
+    };
+    draw();
   }
 
   // ---------- Main Render ----------
