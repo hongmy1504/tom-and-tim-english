@@ -2762,7 +2762,7 @@ body {
 
       <div class="topbar-controls">
         <select id="unit-jump" class="jump-select" aria-label="Chọn nhanh bài học">
-          <option value="">Chọn nhanh bài học...</option>
+          <option value="">Jump to Unit · Chọn bài...</option>
         </select>
 
         <button class="pill-btn" id="btn-speed" title="Đổi tốc độ đọc">
@@ -2770,7 +2770,7 @@ body {
         </button>
 
         <button class="pill-btn active-blue" id="btn-vi" title="Hiện hoặc ẩn nghĩa tiếng Việt">
-          👁️ <span id="vi-label">Nghĩa: Bật</span>
+          👁️ <span id="vi-label">VI: Bật</span>
         </button>
 
         <button class="pill-btn active-green" id="btn-sfx" title="Toggle sound effects">
@@ -3876,7 +3876,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
       const vi = getUnitTitleVi(u.unit);
       return `<option value="${u.unit}">Unit ${u.unit}: ${esc(u.title)}${vi ? " — " + esc(vi) : ""}</option>`;
     };
-    jumpEl.innerHTML = `<option value="">Chọn nhanh bài học...</option>` +
+    jumpEl.innerHTML = `<option value="">Jump to Unit · Chọn bài...</option>` +
       `<optgroup label="Sách 1 · Pre-A1 đến Tiền B1 (Bài 1–100)">${b1.map(opt).join("")}</optgroup>` +
       (b2.length ? `<optgroup label="Sách 2 · Chuẩn B1 đến Tiền B2 (Bài 101–150)">${b2.map(opt).join("")}</optgroup>` : "");
   }
@@ -3948,21 +3948,21 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
         <div class="nav-drawer-backdrop" id="drawer-bg">
           <aside class="nav-drawer" role="dialog" aria-label="Mục lục 150 bài">
             <div class="drawer-head">
-              <strong>📚 Mục lục · Tim &amp; Tom</strong>
+              <strong>📚 Menu · Mục lục 150 bài</strong>
               <button type="button" class="drawer-close" id="drawer-x" aria-label="Đóng">✕</button>
             </div>
             <div class="drawer-quick-grid">
-              <button type="button" class="drawer-quick-btn" id="dr-home">🏠 Trang chủ</button>
-              <button type="button" class="drawer-quick-btn" id="dr-place">🎯 Test đầu vào</button>
-              <button type="button" class="drawer-quick-btn" id="dr-phonics">🔤 Phonics A–Z</button>
-              <button type="button" class="drawer-quick-btn" id="dr-tools">📖 Từ điển</button>
-              <button type="button" class="drawer-quick-btn" id="dr-parent">📊 Phụ huynh</button>
-              <button type="button" class="drawer-quick-btn" id="dr-pro">👑 PRO / VIP</button>
+              <button type="button" class="drawer-quick-btn" id="dr-home">🏠 Home · Trang chủ</button>
+              <button type="button" class="drawer-quick-btn" id="dr-place">🎯 Test · Đầu vào</button>
+              <button type="button" class="drawer-quick-btn" id="dr-phonics">🔤 Phonics · Âm A–Z</button>
+              <button type="button" class="drawer-quick-btn" id="dr-tools">📖 Dict · Từ điển</button>
+              <button type="button" class="drawer-quick-btn" id="dr-parent">📊 Report · Phụ huynh</button>
+              <button type="button" class="drawer-quick-btn" id="dr-pro">👑 PRO · Nâng cấp</button>
             </div>
             <input type="search" id="drawer-search" class="wb-text-input" style="margin:0 0 8px;" placeholder="🔍 Tìm bài (vd: 1, màu sắc, animals)..." value="${esc(dQuery)}" />
             <div class="wb-sub-tabs" style="margin-bottom:8px;">
-              <button type="button" class="wb-sub-btn ${dBook === 1 ? "active" : ""}" data-dbook="1">📘 Sách 1 (1–100)</button>
-              <button type="button" class="wb-sub-btn ${dBook === 2 ? "active" : ""}" data-dbook="2">🚀 Sách 2 (101–150)</button>
+              <button type="button" class="wb-sub-btn ${dBook === 1 ? "active" : ""}" data-dbook="1">📘 Book 1 (1–100)</button>
+              <button type="button" class="wb-sub-btn ${dBook === 2 ? "active" : ""}" data-dbook="2">🚀 Book 2 (101–150)</button>
             </div>
             <div class="drawer-unit-list" id="drawer-unit-list"></div>
           </aside>
@@ -4001,7 +4001,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
     btnSpeed.classList.toggle("active-orange", slow);
 
     const btnVi = document.getElementById("btn-vi");
-    document.getElementById("vi-label").textContent = state.settings.showVi ? "Nghĩa: Bật" : "Nghĩa: Tắt";
+    document.getElementById("vi-label").textContent = state.settings.showVi ? "VI: Bật" : "VI: Tắt";
     btnVi.classList.toggle("active-blue", state.settings.showVi);
 
     const btnSfx = document.getElementById("btn-sfx");
@@ -4374,7 +4374,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
       : UNITS.filter(u => u.stage === view.stage);
 
     const visibleStages = STAGES.filter(st => st.book === view.book && UNITS.some(u => u.stage === st.id));
-    const starLabels = { 1: "⭐ Cấp độ 1", 2: "⭐⭐ Cấp độ 2", 3: "⭐⭐⭐ Cấp độ 3", 4: "⭐⭐⭐⭐ Cấp độ 4", 5: "⭐ B1 Nâng cao", 6: "⭐⭐ Tiền B2" };
+    const starLabels = { 1: "⭐ Level 1 · Cấp 1", 2: "⭐⭐ Level 2 · Cấp 2", 3: "⭐⭐⭐ Level 3 · Cấp 3", 4: "⭐⭐⭐⭐ Level 4 · Cấp 4", 5: "⭐ B1 Master · Chuẩn B1", 6: "⭐⭐ Early B2 · Tiền B2" };
     const stageDesc = {
       1: "Dễ · Pre-A1 · Bài 1–25",
       2: "Cơ bản · A1 · Bài 26–50",
@@ -4423,17 +4423,17 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
         <h1>${petObj.icon} Học cùng Tim &amp; Tom</h1>
         <p class="hero-sub">Chọn bài học vui — nghe, lật thẻ, nói &amp; nhận xu vàng!</p>
         <div class="hero-pill-row">
-          <button class="btn-continue" id="btn-continue">▶ Học tiếp Unit ${resumeNum}</button>
+          <button class="btn-continue" id="btn-continue">▶ Continue · Học tiếp Unit ${resumeNum}</button>
           <div class="stats-pill-compact">
             <span>📖 ${started}/${totalUnits}</span>
             <span>⭐ ${stars}/${totalUnits * 5}</span>
           </div>
         </div>
         <div class="hub-pills">
-          <button type="button" class="hub-pill" id="hub-placement">🎯 Test Đầu Vào${state.placement ? ` <span class="hub-badge">U${state.placement.unit}</span>` : ""}</button>
-          <button type="button" class="hub-pill" id="hub-phonics">🔤 Phonics A–Z</button>
-          <button type="button" class="hub-pill" id="hub-tools">📖 Từ điển &amp; V1-V2-V3</button>
-          <button type="button" class="hub-pill" id="hub-parent">📊 Phụ Huynh &amp; Bằng Khen</button>
+          <button type="button" class="hub-pill" id="hub-placement">🎯 Placement · Test đầu vào${state.placement ? ` <span class="hub-badge">U${state.placement.unit}</span>` : ""}</button>
+          <button type="button" class="hub-pill" id="hub-phonics">🔤 Phonics · Âm A–Z</button>
+          <button type="button" class="hub-pill" id="hub-tools">📖 Dictionary · Từ điển</button>
+          <button type="button" class="hub-pill" id="hub-parent">📊 Parents · Phụ huynh</button>
         </div>
       </section>
 
@@ -4455,8 +4455,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
       <div class="storybook-controls">
         ${hasB2 ? `
           <div class="book-toggle" role="tablist" aria-label="Chọn sách">
-            <button class="book-pill b1 ${view.book === 1 ? "active" : ""}" data-book="1">📘 Sách 1 · Bài 1–100</button>
-            <button class="book-pill b2 ${view.book === 2 ? "active" : ""}" data-book="2">🚀 Sách 2 · B1–B2 (101–150)</button>
+            <button class="book-pill b1 ${view.book === 1 ? "active" : ""}" data-book="1">📘 Book 1 · Sách 1 (1–100)</button>
+            <button class="book-pill b2 ${view.book === 2 ? "active" : ""}" data-book="2">🚀 Book 2 · Sách 2 (101–150)</button>
           </div>` : ""}
         <div class="level-pills">${levelPillsHtml}</div>
         <div style="font-size:0.86rem; color:#78716c; font-weight:700;">${!q ? (stageDesc[view.stage] || "") : `Kết quả tìm kiếm cho "${esc(view.search)}"`}</div>
@@ -4471,9 +4471,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
       <footer class="home-footer">
         <span>Lưu tự động trên máy · Tốt nhất trên Chrome, Edge &amp; Safari iPad</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-ghost btn-sm" id="btn-export">💾 Sao lưu tiến độ</button>
-          <button class="btn btn-ghost btn-sm" id="btn-import">📂 Khôi phục</button>
-          <button class="btn btn-ghost btn-sm" id="btn-reset" style="color:#b91c1c;">Đặt lại</button>
+          <button class="btn btn-ghost btn-sm" id="btn-export">💾 Backup · Sao lưu</button>
+          <button class="btn btn-ghost btn-sm" id="btn-import">📂 Restore · Khôi phục</button>
+          <button class="btn btn-ghost btn-sm" id="btn-reset" style="color:#b91c1c;">↺ Reset · Đặt lại</button>
           <input type="file" id="import-file" accept=".json" class="hidden" />
         </div>
       </footer>
@@ -4722,8 +4722,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
           </div>
         </div>
         <div class="unit-nav-row">
-          <button class="btn btn-white-alpha" id="u-prev" ${u.unit <= 1 ? "disabled" : ""}>← Bài trước</button>
-          <button class="btn btn-white-alpha" id="u-next" ${u.unit >= maxUnit ? "disabled" : ""}>Bài tiếp →</button>
+          <button class="btn btn-white-alpha" id="u-prev" ${u.unit <= 1 ? "disabled" : ""}>← Prev · Trước</button>
+          <button class="btn btn-white-alpha" id="u-next" ${u.unit >= maxUnit ? "disabled" : ""}>Next · Tiếp →</button>
         </div>
       </div>
 
@@ -4951,9 +4951,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
         <div class="wb-bank ${isBonus ? "orange" : ""}">${bankHtml}</div>
         <div class="wb-fill-list">${rowsHtml}</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-          <button type="button" class="btn btn-green btn-sm" id="wb-check">✓ Chấm điểm</button>
-          <button type="button" class="btn btn-soft-blue btn-sm" id="wb-reveal">💡 Xem đáp án</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="wb-reset">↺ Làm lại</button>
+          <button type="button" class="btn btn-green btn-sm" id="wb-check">✓ Check · Chấm điểm</button>
+          <button type="button" class="btn btn-soft-blue btn-sm" id="wb-reveal">💡 Answer · Đáp án</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="wb-reset">↺ Retry · Làm lại</button>
         </div>
         ${fs.checked ? `<div class="feedback ${pct >= 80 ? "ok" : "err"}">${pct >= 80 ? `🎉 Xuất sắc! Đúng ${score}/${src.items.length} câu (${pct}%)!` : `Cố lên nhé! Đúng ${score}/${src.items.length} câu — sửa lại các ô màu đỏ nha!`}</div>` : ""}
       </div>`;
@@ -5023,14 +5023,14 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
     const filterHtml = `
       <div class="fc-toolbar">
         <div class="filter-chips">
-          <button class="chip ${view.tier === "all" ? "active-all" : ""}" data-tier="all">Tất cả (35)</button>
-          <button class="chip ${view.tier === "core" ? "active-core" : ""}" data-tier="core">Cơ bản (20)</button>
-          <button class="chip ${view.tier === "levelup" ? "active-levelup" : ""}" data-tier="levelup">Nâng cao (10)</button>
-          <button class="chip ${view.tier === "bonus" ? "active-bonus" : ""}" data-tier="bonus">⭐ Mở rộng (5)</button>
+          <button class="chip ${view.tier === "all" ? "active-all" : ""}" data-tier="all">All · Tất cả (35)</button>
+          <button class="chip ${view.tier === "core" ? "active-core" : ""}" data-tier="core">Core · Cơ bản (20)</button>
+          <button class="chip ${view.tier === "levelup" ? "active-levelup" : ""}" data-tier="levelup">Level-Up · Nâng cao (10)</button>
+          <button class="chip ${view.tier === "bonus" ? "active-bonus" : ""}" data-tier="bonus">⭐ Bonus · Mở rộng (5)</button>
         </div>
         <div class="filter-chips">
-          <button class="btn btn-sm ${view.wordLayout === "grid" ? "btn-primary" : "btn-ghost"}" data-layout="grid">📋 Danh sách từ</button>
-          <button class="btn btn-sm ${view.wordLayout === "cards" ? "btn-primary" : "btn-ghost"}" data-layout="cards">🃏 Thẻ lật</button>
+          <button class="btn btn-sm ${view.wordLayout === "grid" ? "btn-primary" : "btn-ghost"}" data-layout="grid">📋 List · Danh sách</button>
+          <button class="btn btn-sm ${view.wordLayout === "cards" ? "btn-primary" : "btn-ghost"}" data-layout="cards">🃏 Cards · Thẻ lật</button>
         </div>
       </div>`;
 
@@ -5051,7 +5051,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
               ${renderVisual(w.icon, w.icon_color, w.word, "lg")}
               <div class="fc-word">${esc(w.word)}</div>
               <div class="fc-pos">(${esc(w.pos)}) &nbsp;<span class="fc-ipa">${esc(w.ipa)}</span></div>
-              <button class="btn btn-soft-blue btn-sm" id="fc-listen">🔊 Nghe từ</button>
+              <button class="btn btn-soft-blue btn-sm" id="fc-listen">🔊 Listen · Nghe từ</button>
               <div class="fc-hint">Chạm thẻ để xem nghĩa &amp; câu ví dụ</div>
             </div>
             <div class="fc-face fc-back ${tCls}">
@@ -5060,9 +5060,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
               <div class="fc-vi">${esc(w.vi)}</div>
               <div class="fc-example">${wrapTappableWords(boldWord(w.example, w.word))}</div>
               <div class="ex-actions">
-                <button class="btn btn-soft-green btn-sm" id="fc-listen-ex">🔊 Nghe câu</button>
-                <button class="btn btn-soft-blue btn-sm" id="fc-tr-ex">🌐 Dịch câu</button>
-                <button class="btn btn-soft-orange btn-sm btn-mic" id="fc-mic-ex">🎤 Đọc thử</button>
+                <button class="btn btn-soft-green btn-sm" id="fc-listen-ex">🔊 Hear · Nghe câu</button>
+                <button class="btn btn-soft-blue btn-sm" id="fc-tr-ex">🌐 Translate · Dịch</button>
+                <button class="btn btn-soft-orange btn-sm btn-mic" id="fc-mic-ex">🎤 Speak · Đọc thử</button>
               </div>
               <div id="fc-tr-out"></div>
               <div id="fc-mic-out"></div>
@@ -5071,11 +5071,11 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
           </div>
         </div>
         <div class="fc-controls">
-          <button class="btn btn-ghost" id="fc-prev">← Trước</button>
-          <button class="btn ${known ? "btn-soft-green" : "btn-green"}" id="fc-know">${known ? "✅ Đã thuộc!" : "✅ Biết từ này!"}</button>
-          <button class="btn btn-soft-orange" id="fc-again">🔁 Ôn lại</button>
-          <button class="btn btn-ghost" id="fc-next">Tiếp →</button>
-          <button class="btn btn-soft-blue" id="fc-shuffle">🔀 Trộn thẻ</button>
+          <button class="btn btn-ghost" id="fc-prev">← Prev · Trước</button>
+          <button class="btn ${known ? "btn-soft-green" : "btn-green"}" id="fc-know">${known ? "✅ Learned · Đã thuộc!" : "✅ Know · Đã biết"}</button>
+          <button class="btn btn-soft-orange" id="fc-again">🔁 Again · Ôn lại</button>
+          <button class="btn btn-ghost" id="fc-next">Next · Tiếp →</button>
+          <button class="btn btn-soft-blue" id="fc-shuffle">🔀 Shuffle · Trộn</button>
         </div>`;
 
       const fcEl = document.getElementById("fc-card");
@@ -5155,10 +5155,10 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
               ${state.settings.showVi ? `<div class="word-vi">${esc(w.vi)}</div>` : ""}
               <div class="word-ex">${wrapTappableWords(boldWord(w.example, w.word))}</div>
               <div class="word-actions">
-                <button class="btn btn-soft-blue btn-sm" data-say="${esc(w.word)}">🔊 Từ</button>
-                <button class="btn btn-soft-green btn-sm" data-say="${esc(w.example)}">🔊 Ví dụ</button>
-                <button class="mini-action" data-tr-word="${esc(w.example)}" data-tr-target="wtr-${esc(w.key)}">🌐 Dịch</button>
-                <button class="btn btn-sm ${known ? "btn-green" : "btn-ghost"}" data-toggle="${esc(w.key)}">${known ? "✓ Đã thuộc" : "☐ Đánh dấu"}</button>
+                <button class="btn btn-soft-blue btn-sm" data-say="${esc(w.word)}">🔊 Word · Từ</button>
+                <button class="btn btn-soft-green btn-sm" data-say="${esc(w.example)}">🔊 Example · Ví dụ</button>
+                <button class="mini-action" data-tr-word="${esc(w.example)}" data-tr-target="wtr-${esc(w.key)}">🌐 Translate · Dịch</button>
+                <button class="btn btn-sm ${known ? "btn-green" : "btn-ghost"}" data-toggle="${esc(w.key)}">${known ? "✓ Learned · Đã thuộc" : "☐ Mark · Đánh dấu"}</button>
               </div>
               <div id="wtr-${esc(w.key)}"></div>
             </div>
@@ -5244,12 +5244,12 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
     const head = `
       <div class="fc-toolbar">
         <div class="filter-chips">
-          <button class="btn btn-sm ${view.gameType === "listen" ? "btn-orange" : "btn-ghost"}" data-gtype="listen">🔊 Nghe &amp; Chọn</button>
-          <button class="btn btn-sm ${view.gameType === "match" ? "btn-orange" : "btn-ghost"}" data-gtype="match">🧩 Nối cặp</button>
+          <button class="btn btn-sm ${view.gameType === "listen" ? "btn-orange" : "btn-ghost"}" data-gtype="listen">🔊 Listen · Nghe chọn</button>
+          <button class="btn btn-sm ${view.gameType === "match" ? "btn-orange" : "btn-ghost"}" data-gtype="match">🧩 Match · Nối cặp</button>
         </div>
         <div class="filter-chips">
-          <button class="chip ${view.gameScope === "core" ? "active-core" : ""}" data-gscope="core">Cơ bản (20)</button>
-          <button class="chip ${view.gameScope === "all" ? "active-all" : ""}" data-gscope="all">Tất cả (35)</button>
+          <button class="chip ${view.gameScope === "core" ? "active-core" : ""}" data-gscope="core">Core · Cơ bản (20)</button>
+          <button class="chip ${view.gameScope === "all" ? "active-all" : ""}" data-gscope="all">All · Tất cả (35)</button>
         </div>
       </div>`;
 
@@ -5266,7 +5266,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
             <div style="font-size:3rem;">${won ? "🏆" : "💪"}</div>
             <h2>You scored ${ls.score} / ${ls.questions.length}!</h2>
             <p>${won ? "Awesome ears! You earned the Game Star for this unit!" : "Great try! Listen again and aim for 7/10 to earn the star."}</p>
-            <button class="btn btn-orange" id="ls-restart">🔄 Chơi lại</button>
+            <button class="btn btn-orange" id="ls-restart">🔄 Play Again · Chơi lại</button>
           </div>`;
         document.getElementById("ls-restart").addEventListener("click", () => {
           startListenGame(u);
@@ -5372,10 +5372,10 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
           ${ms.done ? `
             <div class="feedback ok" style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <span>🎉 All matched in ${ms.moves} moves! Star earned!</span>
-              <button class="btn btn-green btn-sm" id="mt-again">🔄 Đổi cặp mới</button>
+              <button class="btn btn-green btn-sm" id="mt-again">🔄 New Pairs · Đổi cặp</button>
             </div>` : `
             <div style="text-align:right; margin-top:10px;">
-              <button class="btn btn-ghost btn-sm" id="mt-again">🔀 Đổi cặp mới</button>
+              <button class="btn btn-ghost btn-sm" id="mt-again">🔀 New Pairs · Đổi cặp</button>
             </div>`}
         </div>`;
 
@@ -5516,10 +5516,10 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
         ${view.wfHint ? `<div style="font-size:0.88rem; color:var(--orange-dark); font-weight:700; margin-bottom:6px;">💡 Hint: ${esc(hintText)}</div>` : ""}
         <input id="wf-input" class="wf-input ${view.wfStatus === "ok" ? "ok" : view.wfStatus === "err" ? "err" : ""}" type="text" autocomplete="off" placeholder="Type your answer..." value="${esc(view.wfInput)}" ${view.wfStatus === "ok" ? "readonly" : ""} />
         <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-soft-orange btn-sm" id="wf-hint">💡 Gợi ý</button>
-          <button class="btn btn-primary btn-sm" id="wf-hear">🔊 Nghe câu</button>
-          <button class="btn btn-green btn-sm" id="wf-check">✓ Kiểm tra</button>
-          <button class="btn btn-soft-blue btn-sm" id="wf-next">Câu tiếp →</button>
+          <button class="btn btn-soft-orange btn-sm" id="wf-hint">💡 Hint · Gợi ý</button>
+          <button class="btn btn-primary btn-sm" id="wf-hear">🔊 Hear · Nghe câu</button>
+          <button class="btn btn-green btn-sm" id="wf-check">✓ Check · Kiểm tra</button>
+          <button class="btn btn-soft-blue btn-sm" id="wf-next">Next · Tiếp →</button>
         </div>
         ${view.wfStatus === "ok" ? `<div class="feedback ok">🎉 Correct! Answer: <strong>${esc(item.ans)}</strong></div>` : ""}
         ${view.wfStatus === "err" ? `<div class="feedback err">Not quite yet — check the part of speech and try again!</div>` : ""}
@@ -5618,8 +5618,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
           ${renderVisual(core.icon, core.icon_color, core.word, "lg")}
           ${state.settings.showVi ? `<div style="font-weight:700; color:var(--green-dark); font-size:1.05rem;">${esc(core.vi)}</div>` : ""}
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-primary btn-sm" id="sp-hear">🔊 Nghe từ</button>
-            <button class="btn btn-soft-orange btn-sm" id="sp-slow">🐢 Đọc chậm</button>
+            <button class="btn btn-primary btn-sm" id="sp-hear">🔊 Word · Nghe từ</button>
+            <button class="btn btn-soft-orange btn-sm" id="sp-slow">🐢 Slow · Chậm</button>
           </div>
         </div>
 
@@ -5627,9 +5627,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
         <div class="letter-tiles">${tilesHtml}</div>
 
         <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-ghost btn-sm" id="sp-back">⌫ Xóa</button>
-          <button class="btn btn-green btn-sm" id="sp-check">✓ Kiểm tra</button>
-          <button class="btn btn-soft-blue btn-sm" id="sp-next">Từ tiếp →</button>
+          <button class="btn btn-ghost btn-sm" id="sp-back">⌫ Clear · Xóa</button>
+          <button class="btn btn-green btn-sm" id="sp-check">✓ Check · Kiểm tra</button>
+          <button class="btn btn-soft-blue btn-sm" id="sp-next">Next · Từ tiếp →</button>
         </div>
 
         ${view.spellStatus === "ok" ? `<div class="feedback ok">🎉 Great spelling! <strong>${esc(core.word)}</strong></div>` : ""}
@@ -5798,7 +5798,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
       <div class="panel orange">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="color:var(--orange-dark); margin:0;">⚡ 30-Second Warm-Up</h2>
-          <button class="btn btn-soft-orange btn-sm" data-say="${esc(u.warmup.drill_text)}">🔊 Nghe phát âm</button>
+          <button class="btn btn-soft-orange btn-sm" data-say="${esc(u.warmup.drill_text)}">🔊 Phonics · Nghe âm</button>
         </div>
         <p style="margin:6px 0 4px;"><strong>${esc(u.warmup.drill_label)}</strong> ${esc(u.warmup.drill_text)}</p>
         <p style="margin:6px 0 4px;"><strong>${esc(u.warmup.review_label)}</strong></p>
@@ -5837,10 +5837,10 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
     const step = view.grammarStep || 0;
     const pillsHtml = `
       <div class="step-pills">
-        <button class="step-pill ${step === 0 ? "active" : ""}" data-gstep="0">1️⃣ Mẫu câu</button>
-        <button class="step-pill ${step === 1 ? "active green" : ""}" data-gstep="1">2️⃣ Quy tắc nhớ</button>
-        <button class="step-pill ${step === 2 ? "active orange" : ""}" data-gstep="2">3️⃣ Trắc nghiệm B (10)${p.wb.b ? '<span class="wb-badge-done">✓</span>' : ""}</button>
-        <button class="step-pill ${step === 3 ? "active" : ""}" data-gstep="3">4️⃣ Ghép &amp; Viết câu${p.wb.de ? '<span class="wb-badge-done">✓</span>' : ""}</button>
+        <button class="step-pill ${step === 0 ? "active" : ""}" data-gstep="0">1️⃣ Patterns · Mẫu câu</button>
+        <button class="step-pill ${step === 1 ? "active green" : ""}" data-gstep="1">2️⃣ Rules · Quy tắc nhớ</button>
+        <button class="step-pill ${step === 2 ? "active orange" : ""}" data-gstep="2">3️⃣ Quiz B · Trắc nghiệm (10)${p.wb.b ? '<span class="wb-badge-done">✓</span>' : ""}</button>
+        <button class="step-pill ${step === 3 ? "active" : ""}" data-gstep="3">4️⃣ Build · Ghép &amp; Viết câu${p.wb.de ? '<span class="wb-badge-done">✓</span>' : ""}</button>
       </div>`;
 
     container.innerHTML = pillsHtml + `<div id="grammar-step-body"></div>`;
@@ -5865,8 +5865,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
       const sub = view.gramSubMode === "unscramble" ? "unscramble" : "builder";
       const subHtml = `
         <div class="wb-sub-tabs">
-          <button type="button" class="wb-sub-btn ${sub === "builder" ? "active" : ""}" data-gsub="builder">🧱 Sentence Builder</button>
-          <button type="button" class="wb-sub-btn ${sub === "unscramble" ? "active" : ""}" data-gsub="unscramble">🔀 Xếp câu E (5)${p.wb.de ? '<span class="wb-badge-done">✓</span>' : ""}</button>
+          <button type="button" class="wb-sub-btn ${sub === "builder" ? "active" : ""}" data-gsub="builder">🧱 Builder · Ghép câu</button>
+          <button type="button" class="wb-sub-btn ${sub === "unscramble" ? "active" : ""}" data-gsub="unscramble">🔀 Order E · Xếp câu (5)${p.wb.de ? '<span class="wb-badge-done">✓</span>' : ""}</button>
         </div>
         <div id="gram-sub-body"></div>`;
       body.innerHTML = subHtml;
@@ -5892,7 +5892,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
         <div class="panel blue">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <h2 style="color:var(--blue-dark); margin:0;">🧱 Sentence Builder (${view.builderIdx + 1} / ${view.builderItems.length})</h2>
-            <button class="btn btn-soft-orange btn-sm" id="sb-hint">🔊 Nghe gợi ý</button>
+            <button class="btn btn-soft-orange btn-sm" id="sb-hint">🔊 Hint · Gợi ý</button>
           </div>
           <p style="margin:4px 0 8px; color:var(--muted); font-size:0.9rem;">Chạm từng từ theo đúng thứ tự để ghép thành câu!</p>
           <div class="builder-zone ${zoneCls}" id="sb-zone">
@@ -5904,9 +5904,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
             ${(view.builderBank || []).map(tok => `<button class="word-chip ${placedIds.has(tok.id) ? "used" : ""}" data-place="${tok.id}">${esc(tok.text)}</button>`).join("")}
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-green btn-sm" id="sb-check">✓ Kiểm tra</button>
-            <button class="btn btn-ghost btn-sm" id="sb-clear">↺ Xóa</button>
-            <button class="btn btn-soft-blue btn-sm" id="sb-next">${view.builderIdx + 1 >= view.builderItems.length ? "🔀 Bộ câu mới" : "Câu tiếp →"}</button>
+            <button class="btn btn-green btn-sm" id="sb-check">✓ Check · Kiểm tra</button>
+            <button class="btn btn-ghost btn-sm" id="sb-clear">↺ Clear · Xóa</button>
+            <button class="btn btn-soft-blue btn-sm" id="sb-next">${view.builderIdx + 1 >= view.builderItems.length ? "🔀 New Set · Bộ mới" : "Next · Tiếp →"}</button>
           </div>
           ${view.builderStatus === "ok" ? `<div class="feedback ok">🎉 Perfect! <strong>${esc(cur.text)}</strong></div>` : ""}
           ${view.builderStatus === "err" ? `<div class="feedback err">Almost! Try listening to the hint and check the word order.</div>` : ""}
@@ -6025,7 +6025,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
       <div class="wb-progress-bar">
         <span>📘 Trắc nghiệm Ngữ pháp — Part B (${doneCount}/${items.length})</span>
         <span style="color:var(--green-dark);">Đúng: ${rightCount}/${items.length}</span>
-        <button type="button" class="btn btn-ghost btn-sm" id="mc-reset">↺ Làm lại</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="mc-reset">↺ Retry · Làm lại</button>
       </div>
       <div class="mc-list">${cardsHtml}</div>
       ${doneCount === items.length ? `<div class="feedback ${rightCount >= 7 ? "ok" : "err"}" style="margin-top:10px;">${rightCount >= 7 ? `🎉 Tuyệt vời! Bạn đạt ${rightCount}/${items.length} câu! (+15🪙 nếu lần đầu)` : `Hoàn thành ${rightCount}/${items.length} câu — bấm "Làm lại" để đạt 10/10 nha!`}</div>` : ""}`;
@@ -6108,11 +6108,11 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
           ${us.bank.map(tok => `<button type="button" class="word-chip ${placedIds.has(tok.id) ? "used" : ""}" data-uplace="${tok.id}">${esc(tok.text)}</button>`).join("")}
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-green btn-sm" id="ue-check">✓ Kiểm tra</button>
-          <button type="button" class="btn btn-soft-orange btn-sm" id="ue-hint">🔊 Nghe gợi ý</button>
-          <button type="button" class="btn btn-soft-blue btn-sm" id="ue-show">💡 Xem đáp án</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="ue-clear">↺ Xóa</button>
-          <button type="button" class="btn btn-soft-blue btn-sm" id="ue-next">Câu tiếp →</button>
+          <button type="button" class="btn btn-green btn-sm" id="ue-check">✓ Check · Kiểm tra</button>
+          <button type="button" class="btn btn-soft-orange btn-sm" id="ue-hint">🔊 Hint · Gợi ý</button>
+          <button type="button" class="btn btn-soft-blue btn-sm" id="ue-show">💡 Answer · Đáp án</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="ue-clear">↺ Clear · Xóa</button>
+          <button type="button" class="btn btn-soft-blue btn-sm" id="ue-next">Next · Tiếp →</button>
         </div>
         ${us.status === "ok" ? `<div class="feedback ok">🎉 Chính xác! <strong>${esc(target)}</strong></div>` : ""}
         ${us.status === "err" ? `<div class="feedback err">Chưa đúng thứ tự — nghe gợi ý hoặc thử xếp lại nhé!</div>` : ""}
@@ -6177,8 +6177,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
 
     const subHtml = forcedMode ? "" : `
       <div class="wb-sub-tabs">
-        <button type="button" class="wb-sub-btn ${!isErr ? "active" : ""}" data-b2sub="transform">🔑 Viết lại câu D (5)</button>
-        <button type="button" class="wb-sub-btn ${isErr ? "active" : ""}" data-b2sub="errfix">🔎 Sửa lỗi sai E (5)</button>
+        <button type="button" class="wb-sub-btn ${!isErr ? "active" : ""}" data-b2sub="transform">🔑 Rewrite D · Viết lại (5)</button>
+        <button type="button" class="wb-sub-btn ${isErr ? "active" : ""}" data-b2sub="errfix">🔎 Fix E · Sửa lỗi (5)</button>
       </div>`;
 
     const cardsHtml = items.map((it, i) => {
@@ -6251,10 +6251,10 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
 
     const pillsHtml = `
       <div class="step-pills">
-        <button class="step-pill ${step === 0 ? "active green" : ""}" data-sstep="0">1️⃣ Hội thoại &amp; Mic</button>
-        <button class="step-pill ${step === 1 ? "active green" : ""}" data-sstep="1">2️⃣ Truyện đọc</button>
-        <button class="step-pill ${step === 2 ? "active" : ""}" data-sstep="2">3️⃣ Đọc hiểu C${b2 ? "" : " &amp; D"}${p.wb.c ? '<span class="wb-badge-done">✓</span>' : ""}</button>
-        <button class="step-pill ${step === 3 ? "active orange" : ""}" data-sstep="3">4️⃣ ${b2 ? "Viết F" : "Vẽ &amp; Viết F"}${p.wb.f ? '<span class="wb-badge-done">✓</span>' : ""}</button>
+        <button class="step-pill ${step === 0 ? "active green" : ""}" data-sstep="0">1️⃣ Dialogue · Hội thoại</button>
+        <button class="step-pill ${step === 1 ? "active green" : ""}" data-sstep="1">2️⃣ Story · Truyện đọc</button>
+        <button class="step-pill ${step === 2 ? "active" : ""}" data-sstep="2">3️⃣ Quiz C · Đọc hiểu${p.wb.c ? '<span class="wb-badge-done">✓</span>' : ""}</button>
+        <button class="step-pill ${step === 3 ? "active orange" : ""}" data-sstep="3">4️⃣ ${b2 ? "Write F · Viết đoạn" : "Create F · Vẽ &amp; Viết"}${p.wb.f ? '<span class="wb-badge-done">✓</span>' : ""}</button>
       </div>`;
 
     container.innerHTML = pillsHtml + `<div id="story-step-body"></div>`;
@@ -6336,9 +6336,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <h2 style="color:var(--green-dark); margin:0;">🎭 Speaking Dialogue</h2>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn ${rp.open ? "btn-orange" : "btn-soft-orange"} btn-sm" id="dlg-rp-toggle">🎭 Nhập vai nói</button>
-              <button class="btn btn-green btn-sm" id="dlg-play">▶ Nghe hết</button>
-              <button class="btn btn-ghost btn-sm" id="dlg-stop">⏹ Dừng</button>
+              <button class="btn ${rp.open ? "btn-orange" : "btn-soft-orange"} btn-sm" id="dlg-rp-toggle">🎭 Roleplay · Nhập vai</button>
+              <button class="btn btn-green btn-sm" id="dlg-play">▶ Play All · Nghe hết</button>
+              <button class="btn btn-ghost btn-sm" id="dlg-stop">⏹ Stop · Dừng</button>
             </div>
           </div>
           ${roleBarHtml}
@@ -6467,9 +6467,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <h2 style="color:var(--green-dark); margin:0;">📖 ${b2 ? "Extended Reading" : "Short Reading"} — ${esc(u.reading?.title || "")}</h2>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-green btn-sm" id="st-play">▶ Đọc truyện</button>
-              <button class="btn btn-soft-blue btn-sm" id="st-translate">🌐 Dịch cả bài</button>
-              <button class="btn btn-ghost btn-sm" id="st-stop">⏹ Dừng</button>
+              <button class="btn btn-green btn-sm" id="st-play">▶ Read · Đọc truyện</button>
+              <button class="btn btn-soft-blue btn-sm" id="st-translate">🌐 Translate · Dịch bài</button>
+              <button class="btn btn-ghost btn-sm" id="st-stop">⏹ Stop · Dừng</button>
             </div>
           </div>
           ${stripHtml ? `<div class="story-strip">${stripHtml}</div>` : ""}
@@ -6642,8 +6642,8 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
       <div class="wb-progress-bar">
         <span>📖 Đọc hiểu Part C (${doneC}/10) · Đúng: <strong style="color:var(--green-dark);">${rightC}/10</strong></span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-soft-green btn-sm" id="st-peek-btn">${view.storyPeekOpen ? "🙈 Ẩn bài đọc" : "📖 Mở lại bài đọc"}</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="c-reset">↺ Làm lại</button>
+          <button type="button" class="btn btn-soft-green btn-sm" id="st-peek-btn">${view.storyPeekOpen ? "🙈 Hide · Ẩn bài đọc" : "📖 Peek · Xem bài đọc"}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="c-reset">↺ Retry · Làm lại</button>
         </div>
       </div>
       ${peekHtml}
@@ -6719,7 +6719,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px;">
             <span id="wf-wc" class="word-counter ${wc >= minW && wc <= maxW ? "in-range" : ""}">📝 ${wc} từ (${minW}–${maxW})</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-soft-blue btn-sm" id="wf-copy">📋 Copy bài viết</button>
+              <button type="button" class="btn btn-soft-blue btn-sm" id="wf-copy">📋 Copy · Sao chép</button>
               <button type="button" class="btn btn-green btn-sm" id="wf-done">${p.wb.f ? "✅ Đã hoàn thành!" : "✅ Đánh dấu hoàn thành (+10🪙)"}</button>
             </div>
           </div>
@@ -6772,7 +6772,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
           <button type="button" class="btn btn-ghost btn-sm" data-dsize="16">●</button>
           <button type="button" class="btn btn-ghost btn-sm" id="cf-eraser">🧽 Tẩy</button>
           <button type="button" class="btn btn-ghost btn-sm" id="cf-clear">🗑️ Xóa</button>
-          <button type="button" class="btn btn-green btn-sm" id="cf-save">💾 Lưu tranh PNG</button>
+          <button type="button" class="btn btn-green btn-sm" id="cf-save">💾 Save PNG · Lưu tranh</button>
         </div>
         <div class="draw-canvas-wrap">
           <canvas id="draw-canvas" class="draw-canvas" width="760" height="320"></canvas>
@@ -6944,7 +6944,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
           <div style="font-size:3.2rem;">🏆${petObj.icon}</div>
           <h2 style="color:var(--orange-dark); margin:6px 0;">Boss Quiz — Unit ${u.unit}</h2>
           <p style="color:var(--muted); margin:0 0 14px;">10 câu hỏi (<strong>5 Từ vựng + 5 Ngữ pháp</strong>) · <strong>90 giây</strong> · <strong>3 trái tim ❤️❤️❤️</strong><br/>Phá đảo nhận ngay <strong>+25🪙 xu vàng</strong>!</p>
-          <button class="btn btn-orange" id="boss-start">🚀 Bắt đầu thử thách!</button>
+          <button class="btn btn-orange" id="boss-start">🚀 Start · Bắt đầu thử thách!</button>
         </div>`;
       document.getElementById("boss-start").addEventListener("click", () => {
         view.bossState = {
@@ -6992,7 +6992,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
             ${won ? "Phá đảo thành công!" : "Hết tim / Hết giờ rồi!"}
           </h2>
           <p style="font-size:1.05rem; font-weight:700;">Điểm: ${bs.score} / ${bs.qs.length} ${won ? "· Thưởng +25🪙!" : ""}</p>
-          <button class="btn ${won ? "btn-green" : "btn-orange"}" id="boss-retry">🔁 Chơi lại</button>
+          <button class="btn ${won ? "btn-green" : "btn-orange"}" id="boss-retry">🔁 Retry · Chơi lại</button>
         </div>`;
       document.getElementById("boss-retry").addEventListener("click", () => {
         view.bossState = null;
@@ -7026,7 +7026,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
         <div class="boss-options">${optsHtml}</div>
         ${bs.answered ? `
           <div style="margin-top:14px;">
-            <button class="btn btn-primary" id="boss-next">${bs.idx + 1 >= bs.qs.length ? "🏁 Xem kết quả" : "Câu tiếp →"}</button>
+            <button class="btn btn-primary" id="boss-next">${bs.idx + 1 >= bs.qs.length ? "🏁 Result · Xem kết quả" : "Next · Câu tiếp →"}</button>
           </div>` : ""}
       </div>`;
 
