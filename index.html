@@ -1599,9 +1599,26 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .tab-ic { font-size: 1.05rem; line-height: 1; }
 .tab-tx { line-height: 1.1; }
 
+.tab-lbl {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.08;
+  min-width: 0;
+}
+.tab-en {
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+.tab-vi {
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
 @media (max-width: 768px) {
   body.in-unit #app {
-    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
   .unit-tabs {
     position: fixed;
@@ -1613,7 +1630,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
     background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(8px);
     border-top: 1.5px solid #e2e8f0;
-    padding: 5px 3px calc(5px + env(safe-area-inset-bottom));
+    padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
     display: grid !important;
     grid-template-columns: repeat(7, 1fr);
     gap: 2px;
@@ -1622,18 +1639,19 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   }
   .unit-tabs .tab-btn {
     flex-direction: column;
-    gap: 2px;
-    min-height: 48px;
+    gap: 1px;
+    min-height: 52px;
     padding: 4px 1px !important;
-    font-size: 0.62rem !important;
     border-radius: 9px;
     white-space: nowrap;
     min-width: 0;
     overflow: hidden;
   }
-  .unit-tabs .tab-ic { font-size: 1.15rem; }
+  .unit-tabs .tab-ic { font-size: 1.05rem; }
+  .unit-tabs .tab-en { font-size: 0.56rem; font-weight: 900; line-height: 1.05; }
+  .unit-tabs .tab-vi { font-size: 0.49rem; font-weight: 700; line-height: 1.05; }
   .btn, .chip, .boss-opt, .unit-card { min-height: 44px; }
-  .word-toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .word-toast { bottom: calc(78px + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 640px) {
@@ -2392,6 +2410,60 @@ body {
   .wb-part-pills { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* ---------- 2-Column Match Pairs (Desktop & Mobile) ---------- */
+.match-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.match-col-head {
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1.5px solid var(--blue-border);
+  color: var(--blue-dark);
+}
+.match-col-head.right {
+  border-color: var(--green-border);
+  color: var(--green-dark);
+}
+.match-two-col .match-card {
+  width: 100%;
+  min-height: 76px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+.match-word-txt {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+  word-break: break-word;
+}
+.match-vi-txt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  text-align: center;
+}
+@media (max-width: 520px) {
+  .match-two-col { gap: 8px; }
+  .match-two-col .match-card { min-height: 68px; padding: 6px 7px; }
+  .match-word-txt { font-size: 0.92rem; }
+  .match-vi-txt { font-size: 0.74rem; }
+  .match-col-head { font-size: 0.72rem; padding: 5px 4px; }
+}
+
 </style>
 </head>
 <body>
@@ -2984,53 +3056,164 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     updateTopbar();
   }
 
-  // ---------- Audio (Web Speech API + Tiny Web Audio SFX) ----------
+  // ---------- Audio (Web Speech API + Mobile HTML5 TTS Fallback + Unlocked Web Audio SFX) ----------
+  let audioCtx = null;
+  const ttsAudio = new Audio();
+  ttsAudio.preload = "none";
+
+  function unlockMobileAudio() {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    } catch (_) {}
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.resume(); } catch (_) {}
+    }
+  }
+  ["touchstart", "pointerdown", "click"].forEach(evt => {
+    window.addEventListener(evt, unlockMobileAudio, { once: true, passive: true });
+  });
+
+  function splitTtsChunks(raw) {
+    const clean = String(raw || "").trim().replace(/\s+/g, " ");
+    if (!clean) return [];
+    const maxLen = 175;
+    if (clean.length <= maxLen) return [clean];
+    const parts = [];
+    let rest = clean;
+    while (rest.length > maxLen) {
+      let cut = rest.lastIndexOf(". ", maxLen);
+      if (cut < 40) cut = rest.lastIndexOf(" ", maxLen);
+      if (cut < 20) cut = maxLen;
+      parts.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) parts.push(rest);
+    return parts;
+  }
+
   const Speech = {
     voice: null,
     queueTimer: null,
+    watchdogTimer: null,
     playingQueue: false,
-    init() {
+    preferAudio: false,
+    playSeq: 0,
+    pickVoice() {
       if (!("speechSynthesis" in window)) return;
-      const pick = () => {
-        const vs = window.speechSynthesis.getVoices() || [];
-        if (!vs.length) return;
-        this.voice =
-          vs.find(v => v.lang === "en-US" && /natural|aria|jenny|guy|google us/i.test(v.name)) ||
-          vs.find(v => v.lang === "en-US") ||
-          vs.find(v => /^en[-_]/i.test(v.lang)) ||
-          vs[0];
-      };
-      pick();
-      window.speechSynthesis.onvoiceschanged = pick;
+      const vs = window.speechSynthesis.getVoices() || [];
+      if (!vs.length) return;
+      this.voice =
+        vs.find(v => v.localService && v.lang === "en-US") ||
+        vs.find(v => v.localService && /^en[-_]/i.test(v.lang)) ||
+        vs.find(v => v.lang === "en-US" && /natural|aria|jenny|guy|google us|samantha|alex/i.test(v.name)) ||
+        vs.find(v => v.lang === "en-US") ||
+        vs.find(v => /^en[-_]/i.test(v.lang)) ||
+        vs[0];
+    },
+    init() {
+      if (!("speechSynthesis" in window)) { this.preferAudio = true; return; }
+      this.pickVoice();
+      try { window.speechSynthesis.onvoiceschanged = () => this.pickVoice(); } catch (_) {}
     },
     stop() {
+      this.playSeq++;
       this.playingQueue = false;
       clearTimeout(this.queueTimer);
+      clearTimeout(this.watchdogTimer);
+      try {
+        ttsAudio.onended = null;
+        ttsAudio.onerror = null;
+        ttsAudio.pause();
+      } catch (_) {}
       if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (_) {}
       }
       document.querySelectorAll(".speaking").forEach(el => el.classList.remove("speaking"));
     },
+    playTtsAudio(text, rate, onEnd, seq) {
+      const chunks = splitTtsChunks(text);
+      if (!chunks.length) { if (onEnd) onEnd(); return; }
+      let ci = 0;
+      const playNext = () => {
+        if (seq !== this.playSeq || ci >= chunks.length) {
+          if (seq === this.playSeq && onEnd) onEnd();
+          return;
+        }
+        const chunk = chunks[ci++];
+        ttsAudio.src = `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(chunk)}`;
+        ttsAudio.playbackRate = Math.max(0.6, Math.min(1.3, rate || 1.0));
+        ttsAudio.onended = () => {
+          this.preferAudio = true;
+          playNext();
+        };
+        ttsAudio.onerror = () => {
+          if (seq === this.playSeq && onEnd) onEnd();
+        };
+        const pr = ttsAudio.play();
+        if (pr && typeof pr.catch === "function") {
+          pr.catch(() => { if (seq === this.playSeq && onEnd) onEnd(); });
+        }
+      };
+      playNext();
+    },
     speak(text, overrideRate, onEnd) {
-      if (!text || !("speechSynthesis" in window)) {
-        if (onEnd) onEnd();
+      const clean = String(text || "").trim();
+      if (!clean) { if (onEnd) onEnd(); return; }
+      this.stop();
+      const seq = this.playSeq;
+      const rate = overrideRate || state.settings.speed || 1.0;
+
+      if (this.preferAudio || !("speechSynthesis" in window)) {
+        this.playTtsAudio(clean, rate, onEnd, seq);
         return;
       }
-      this.stop();
-      const utt = new SpeechSynthesisUtterance(String(text));
+
+      if (!this.voice) this.pickVoice();
+      const utt = new SpeechSynthesisUtterance(clean);
       utt.lang = "en-US";
       if (this.voice) utt.voice = this.voice;
-      utt.rate = overrideRate || state.settings.speed || 1.0;
+      utt.rate = rate;
       utt.pitch = 1.0;
-      if (onEnd) {
-        utt.onend = () => onEnd();
-        utt.onerror = () => onEnd();
+
+      let started = false;
+      let fellBack = false;
+      const fallback = () => {
+        if (fellBack || seq !== this.playSeq) return;
+        fellBack = true;
+        clearTimeout(this.watchdogTimer);
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+        this.playTtsAudio(clean, rate, onEnd, seq);
+      };
+
+      utt.onstart = () => {
+        started = true;
+        clearTimeout(this.watchdogTimer);
+      };
+      utt.onend = () => {
+        clearTimeout(this.watchdogTimer);
+        if (!fellBack && seq === this.playSeq && onEnd) onEnd();
+      };
+      utt.onerror = () => fallback();
+
+      this.watchdogTimer = setTimeout(() => {
+        if (!started && seq === this.playSeq) fallback();
+      }, 550);
+
+      try {
+        window.speechSynthesis.resume();
+        window.speechSynthesis.speak(utt);
+      } catch (_) {
+        fallback();
       }
-      try { window.speechSynthesis.speak(utt); } catch (_) { if (onEnd) onEnd(); }
     },
     playQueue(items, onStep, onDone) {
       this.stop();
-      if (!items.length || !("speechSynthesis" in window)) {
+      if (!items.length) {
         if (onDone) onDone();
         return;
       }
@@ -3045,30 +3228,27 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
         }
         const curIdx = i++;
         if (onStep) onStep(curIdx);
-        const utt = new SpeechSynthesisUtterance(String(items[curIdx]));
-        utt.lang = "en-US";
-        if (this.voice) utt.voice = this.voice;
-        utt.rate = state.settings.speed || 1.0;
-        utt.onend = () => {
+        const keepQueue = () => {
           if (!this.playingQueue) return;
           this.queueTimer = setTimeout(next, 260);
         };
-        utt.onerror = () => {
-          if (!this.playingQueue) return;
-          this.queueTimer = setTimeout(next, 200);
-        };
-        try { window.speechSynthesis.speak(utt); } catch (_) { next(); }
+        const prevFlag = this.playingQueue;
+        this.speak(items[curIdx], null, () => {
+          this.playingQueue = prevFlag;
+          keepQueue();
+        });
+        this.playingQueue = true;
       };
       next();
     }
   };
   Speech.init();
 
-  let audioCtx = null;
   function beep(freqs, dur) {
     if (!state.settings.sfx) return;
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       let t = audioCtx.currentTime;
       freqs.forEach(f => {
         const osc = audioCtx.createOscillator();
@@ -3953,13 +4133,13 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     const unlocked = canAccessFullUnit(u.unit);
 
     const tabs = [
-      { id: "words", ic: "📚", tx: "Words", cls: "" },
-      { id: "games", ic: unlocked ? "🎯" : "🔒", tx: "Games", cls: "orange" },
-      { id: "spell", ic: unlocked ? "✏️" : "🔒", tx: b2 ? "Form" : "Spell", cls: "" },
-      { id: "grammar", ic: unlocked ? "💬" : "🔒", tx: "Grammar", cls: "green" },
-      { id: "story", ic: unlocked ? "📖" : "🔒", tx: "Story", cls: "green" },
-      { id: "workbook", ic: unlocked ? "📝" : "🔒", tx: "Bài tập", cls: "orange" },
-      { id: "boss", ic: unlocked ? "🏆" : "🔒", tx: "Boss", cls: "orange" }
+      { id: "words", ic: "📚", en: "Words", vi: "Từ vựng", cls: "" },
+      { id: "games", ic: unlocked ? "🎯" : "🔒", en: "Games", vi: "Trò chơi", cls: "orange" },
+      { id: "spell", ic: unlocked ? "✏️" : "🔒", en: b2 ? "Form" : "Spell", vi: b2 ? "Dạng từ" : "Đánh vần", cls: "" },
+      { id: "grammar", ic: unlocked ? "💬" : "🔒", en: "Grammar", vi: "Ngữ pháp", cls: "green" },
+      { id: "story", ic: unlocked ? "📖" : "🔒", en: "Story", vi: "Đọc & Nói", cls: "green" },
+      { id: "workbook", ic: unlocked ? "📝" : "🔒", en: "Tasks", vi: "Bài tập", cls: "orange" },
+      { id: "boss", ic: unlocked ? "🏆" : "🔒", en: "Boss", vi: "Thi đấu", cls: "orange" }
     ];
 
     const maxUnit = UNITS.length ? Math.max(...UNITS.map(x => x.unit)) : 150;
@@ -3985,7 +4165,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
         </div>` : ""}
 
       <nav class="unit-tabs">
-        ${tabs.map(t => `<button class="tab-btn ${view.tab === t.id ? "active " + t.cls : ""}" data-tab="${t.id}"><span class="tab-ic">${t.ic}</span><span class="tab-tx">${t.tx}</span></button>`).join("")}
+        ${tabs.map(t => `<button class="tab-btn ${view.tab === t.id ? "active " + t.cls : ""}" data-tab="${t.id}"><span class="tab-ic">${t.ic}</span><span class="tab-lbl"><span class="tab-en">${t.en}</span><span class="tab-vi">${t.vi}</span></span></button>`).join("")}
       </nav>
 
       <div id="tab-content"></div>
@@ -4027,13 +4207,13 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     const sc = p.wbScores || {};
     const cur = view.wbPart || "a";
     const parts = [
-      { id: "a", label: b2 ? "A. Word Form" : "A. Điền từ", sub: `${sc.a || 0}/10`, done: (sc.a || 0) >= 8 },
-      { id: "b", label: "B. Trắc nghiệm", sub: `${sc.b || 0}/10`, done: (sc.b || 0) >= 7 },
-      { id: "c", label: "C. Đọc hiểu", sub: `${sc.c || 0}/10`, done: (sc.c || 0) >= 7 },
-      { id: "d", label: b2 ? "D. Viết lại câu" : "D. Hỏi & Đáp", sub: `${sc.d || 0}/10`, done: (sc.d || 0) >= 8 },
-      { id: "e", label: b2 ? "E. Sửa lỗi sai" : "E. Xếp câu", sub: `${sc.e || 0}/10`, done: (sc.e || 0) >= 8 },
-      { id: "bonus", label: "⭐ Bonus", sub: `${sc.bonus || 0}/5`, done: (sc.bonus || 0) >= 4 },
-      { id: "f", label: b2 ? "F. Viết đoạn" : "F. Vẽ & Viết", sub: `${sc.f || 0}/10`, done: !!p.wb.f }
+      { id: "a", label: b2 ? "A. Word Form · Dạng từ" : "A. Fill-in · Điền từ", sub: `${sc.a || 0}/10`, done: (sc.a || 0) >= 8 },
+      { id: "b", label: "B. Quiz · Trắc nghiệm", sub: `${sc.b || 0}/10`, done: (sc.b || 0) >= 7 },
+      { id: "c", label: "C. Reading · Đọc hiểu", sub: `${sc.c || 0}/10`, done: (sc.c || 0) >= 7 },
+      { id: "d", label: b2 ? "D. Rewrite · Viết lại" : "D. Q&A · Hỏi & Đáp", sub: `${sc.d || 0}/10`, done: (sc.d || 0) >= 8 },
+      { id: "e", label: b2 ? "E. Fix Errors · Sửa lỗi" : "E. Order · Xếp câu", sub: `${sc.e || 0}/10`, done: (sc.e || 0) >= 8 },
+      { id: "bonus", label: "⭐ Bonus · Mở rộng", sub: `${sc.bonus || 0}/5`, done: (sc.bonus || 0) >= 4 },
+      { id: "f", label: b2 ? "F. Writing · Viết đoạn" : "F. Draw · Vẽ & Viết", sub: `${sc.f || 0}/10`, done: !!p.wb.f }
     ];
     container.innerHTML = `
       <div id="wb-scoreboard-host">${buildScoreboardHtml(u)}</div>
@@ -4517,13 +4697,12 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
   function startMatchGame(u) {
     const pool = getUnitVocab(u, view.gameScope === "core" ? "core" : "all");
     const chosen = shuffle(pool).slice(0, 6);
-    const cards = [];
-    chosen.forEach(w => {
-      cards.push({ id: `w-${w.key}`, pair: w.key, kind: "word", word: w.word, icon: w.icon, color: w.icon_color, vi: w.vi });
-      cards.push({ id: `p-${w.key}`, pair: w.key, kind: "pic", word: w.word, icon: w.icon, color: w.icon_color, vi: w.vi });
-    });
+    const leftCards = shuffle(chosen.map(w => ({ id: `w-${w.key}`, pair: w.key, kind: "word", word: w.word, icon: w.icon, color: w.icon_color, vi: w.vi })));
+    const rightCards = shuffle(chosen.map(w => ({ id: `p-${w.key}`, pair: w.key, kind: "pic", word: w.word, icon: w.icon, color: w.icon_color, vi: w.vi })));
     view.matchState = {
-      cards: shuffle(cards),
+      leftCards,
+      rightCards,
+      cards: [...leftCards, ...rightCards],
       selected: null,
       matched: [],
       moves: 0,
@@ -4631,27 +4810,36 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
         });
       }
     } else {
-      if (!view.matchState) startMatchGame(u);
+      if (!view.matchState || !view.matchState.leftCards) startMatchGame(u);
       const ms = view.matchState;
-      const cardsHtml = ms.cards.map(c => {
+      const renderCard = c => {
         const isMatched = ms.matched.includes(c.pair);
         const isSel = ms.selected && ms.selected.id === c.id;
         const isWrong = ms.wrongIds.includes(c.id);
         return `
           <button class="match-card ${isMatched ? "matched" : ""} ${isSel ? "selected" : ""} ${isWrong ? "wrong" : ""}" data-cid="${esc(c.id)}" ${isMatched ? "disabled" : ""}>
             ${c.kind === "word"
-              ? `<span style="font-size:1.05rem; color:var(--blue-dark);">${esc(c.word)}</span><span style="font-size:0.75rem; color:var(--muted);">🔊 tap</span>`
-              : `${renderVisual(c.icon, c.color, c.word, "sm")}${state.settings.showVi ? `<span style="font-size:0.8rem; color:var(--green-dark);">${esc(c.vi)}</span>` : ""}`}
+              ? `<span class="match-word-txt">${esc(c.word)}</span><span style="font-size:0.72rem; color:var(--muted);">🔊 tap</span>`
+              : `${renderVisual(c.icon, c.color, c.word, "sm")}${state.settings.showVi ? `<span class="match-vi-txt">${esc(c.vi)}</span>` : ""}`}
           </button>`;
-      }).join("");
+      };
 
       container.innerHTML = head + `
         <div class="panel orange">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span><strong>Match all 6 pairs!</strong> Tap a word &amp; its matching picture.</span>
+            <span><strong>Match all 6 pairs! · Nối 6 cặp đúng</strong> (chọn 1 bên trái + 1 bên phải)</span>
             <span>Moves: <strong>${ms.moves}</strong> · Matched: <strong>${ms.matched.length}/6</strong></span>
           </div>
-          <div class="match-grid">${cardsHtml}</div>
+          <div class="match-two-col">
+            <div class="match-col">
+              <div class="match-col-head">🔤 English · Từ vựng</div>
+              ${ms.leftCards.map(renderCard).join("")}
+            </div>
+            <div class="match-col">
+              <div class="match-col-head right">🖼️ Meaning · Hình &amp; Nghĩa</div>
+              ${ms.rightCards.map(renderCard).join("")}
+            </div>
+          </div>
           ${ms.done ? `
             <div class="feedback ok" style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <span>🎉 All matched in ${ms.moves} moves! Star earned!</span>
@@ -4678,8 +4866,14 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
             renderGamesTab(u, container);
             return;
           }
+          if (ms.selected.kind === card.kind) {
+            ms.selected = card;
+            ms.wrongIds = [];
+            renderGamesTab(u, container);
+            return;
+          }
           ms.moves++;
-          if (ms.selected.pair === card.pair && ms.selected.kind !== card.kind) {
+          if (ms.selected.pair === card.pair) {
             ms.matched.push(card.pair);
             ms.selected = null;
             ms.wrongIds = [];
