@@ -2711,7 +2711,9 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbaababca","c":"
     comboText: "Trọn bộ Web/App 150 bài (Pre-A1 → B2) + 2 sách PDF in tại nhà (611 trang)",
     bankHint: "Vietcombank · STK: 0331000401350 · Chủ TK: TRAN THI HONG MY",
     zaloContact: "Chuyển khoản xong nhắn Zalo 0905279584 để nhận Mã VIP & 2 sách PDF ngay!",
+    openAccessTesting: true,
     isFreeUnit(unitNum) {
+      if (this.openAccessTesting) return true;
       return (unitNum >= 1 && unitNum <= 30) || (unitNum >= 101 && unitNum <= 110);
     }
   };
