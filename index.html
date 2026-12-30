@@ -3071,8 +3071,29 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
 
   function insertBlankAnswer(qText, ans) {
     const cleanQ = String(qText || "");
-    if (/_{2,}/.test(cleanQ)) return cleanQ.replace(/_{2,}/, ans);
-    return cleanQ + " " + ans;
+    const cleanAns = String(ans || "").trim();
+    const blankRe = /_{2,}/g;
+    const blanks = cleanQ.match(blankRe);
+    if (blanks && blanks.length >= 2) {
+      const parts = cleanAns.split(/\s*(?:\/|\.{3}|…)\s*/).filter(Boolean);
+      let idx = 0;
+      return cleanQ.replace(blankRe, () => {
+        const part = parts[idx] !== undefined ? parts[idx] : (parts[parts.length - 1] || cleanAns);
+        idx++;
+        return part;
+      });
+    }
+    if (blanks && blanks.length === 1) return cleanQ.replace(/_{2,}/, cleanAns);
+    return (cleanQ + " " + cleanAns).trim();
+  }
+
+  function cleanForTts(raw) {
+    return String(raw || "")
+      .replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\u2600-\u27BF\u25A0-\u25FF\s]+/u, "")
+      .replace(/[—–]/g, ", ")
+      .replace(/_{2,}/g, "blank")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
   function countWords(s) {
@@ -3871,7 +3892,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
       playNext();
     },
     speak(text, overrideRate, onEnd) {
-      const clean = String(text || "").trim();
+      const clean = cleanForTts(text);
       if (!clean) { if (onEnd) onEnd(); return; }
       this.stop();
       const seq = this.playSeq;
@@ -5400,7 +5421,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
           <div class="wb-fill-body">
             <span><strong>${idx + 1}.</strong> ${textHtml}${fixHtml}</span>
             <span style="margin-left:6px; display:inline-flex; gap:4px; vertical-align:middle;">
-              <button type="button" class="mini-action" data-say="${esc(fs.checked || fs.revealed ? fullSent : itemObj.text.replace(/_{2,}/g, "blank"))}">🔊</button>
+              <button type="button" class="mini-action" data-say="${esc((fs.checked || fs.revealed) ? fullSent : (pickedWord ? insertBlankAnswer(itemObj.text, pickedWord) : itemObj.text.replace(/_{2,}/g, "blank")))}">🔊</button>
               <button type="button" class="mini-action" data-wbtr-id="wbtr-${kind}-${idx}" data-wbtr-txt="${esc(fullSent)}">🌐</button>
             </span>
             <div id="wbtr-${kind}-${idx}"></div>
@@ -7343,43 +7364,142 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
   }
 
   // ---------- TAB 6: BOSS QUIZ (5 VOCAB + 5 GRAMMAR · 90S · 3 HEARTS) ----------
+  function splitViGlosses(vi) {
+    return String(vi || "")
+      .toLowerCase()
+      .split(/[,;/()]+/)
+      .map(s => s.trim())
+      .filter(s => s.length >= 2);
+  }
+
+  function hasOverlappingMeaning(a, b) {
+    if (!a || !b) return false;
+    const va = String(a.vi || "").toLowerCase().trim();
+    const vb = String(b.vi || "").toLowerCase().trim();
+    if (!va || !vb) return false;
+    if (va === vb) return true;
+    const ga = splitViGlosses(va);
+    const gb = new Set(splitViGlosses(vb));
+    return ga.some(g => gb.has(g));
+  }
+
+  function pickDistinctDistractors(pool, target, count) {
+    const targetWord = String(target.word || "").toLowerCase().trim();
+    const seenWords = new Set([targetWord]);
+    const strict = [];
+    const relaxed = [];
+    for (const item of shuffle(pool)) {
+      if (item.key === target.key) continue;
+      const w = String(item.word || "").toLowerCase().trim();
+      if (!w || seenWords.has(w)) continue;
+      seenWords.add(w);
+      if (hasOverlappingMeaning(item, target)) relaxed.push(item);
+      else strict.push(item);
+    }
+    return [...strict, ...relaxed].slice(0, count);
+  }
+
   function buildBossQuestions(u) {
     // Strictly exclude Bonus words from core Boss Quiz — Core + Level-Up (30 words) only
     const all = getMainVocab(u);
+    const byWord = new Map();
+    all.forEach(w => {
+      const lw = String(w.word || "").toLowerCase().trim();
+      if (lw && !byWord.has(lw)) byWord.set(lw, w);
+    });
     const ansObj = getUnitAns(u.unit);
     const hasGram = Array.isArray(u.practice_b) && ansObj && typeof ansObj.b === "string" && ansObj.b.length >= u.practice_b.length;
-    const vocabCount = hasGram ? 5 : Math.min(10, all.length);
-    const chosen = shuffle(all).slice(0, vocabCount);
-    const vocabQs = chosen.map((target, idx) => {
-      const distractors = shuffle(all.filter(x => x.key !== target.key)).slice(0, 3);
-      const opts = shuffle([target, ...distractors]).map(x => ({ word: x.word, key: x.key }));
-      const mode = idx % 3;
-      const re = new RegExp(`(?<![A-Za-z])(${String(target.word).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![A-Za-z])`, "i");
-      if (mode === 0 && re.test(target.example || "")) {
-        return {
+    const usedKeys = new Set();
+    const usedWords = new Set();
+    const vocabQs = [];
+
+    const markUsed = (key, word) => {
+      if (key) usedKeys.add(key);
+      if (word) usedWords.add(String(word).toLowerCase().trim());
+    };
+
+    const escapeRe = s => String(s || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    // 1. 2 x Unambiguous Cloze (Book 1 prefers audited practice_a; Book 2/fallback uses example with mandatory VI meaning)
+    if (!isBook2(u) && u.practice_a && Array.isArray(u.practice_a.items) && Array.isArray(u.practice_a.word_bank) && ansObj && Array.isArray(ansObj.a) && ansObj.a.length >= u.practice_a.items.length) {
+      const paIdxs = shuffle(u.practice_a.items.map((_, i) => i)).slice(0, 2);
+      for (const i of paIdxs) {
+        const it = u.practice_a.items[i];
+        const rawText = (it && typeof it === "object") ? String(it.text || "") : String(it || "");
+        const icon = (it && typeof it === "object" && it.icon) ? String(it.icon) + " " : "";
+        const ansIdx = ansObj.a[i];
+        const correctWord = String(u.practice_a.word_bank[ansIdx] || "").trim();
+        if (!correctWord || !rawText) continue;
+        const matched = byWord.get(correctWord.toLowerCase());
+        const targetKey = matched ? matched.key : `pa:${i}`;
+        const bankCandidates = shuffle(
+          u.practice_a.word_bank
+            .map((bw, bi) => ({ word: String(bw || "").trim(), key: `pab:${bi}`, vi: (byWord.get(String(bw || "").toLowerCase().trim()) || {}).vi || "" }))
+            .filter(x => x.word && x.word.toLowerCase() !== correctWord.toLowerCase())
+        );
+        const dist = [];
+        const seenD = new Set([correctWord.toLowerCase()]);
+        for (const c of bankCandidates) {
+          const lw = c.word.toLowerCase();
+          if (seenD.has(lw)) continue;
+          if (matched && hasOverlappingMeaning(c, matched)) continue;
+          seenD.add(lw);
+          dist.push({ word: c.word, key: c.key });
+          if (dist.length === 3) break;
+        }
+        if (dist.length < 3) {
+          for (const c of bankCandidates) {
+            const lw = c.word.toLowerCase();
+            if (seenD.has(lw)) continue;
+            seenD.add(lw);
+            dist.push({ word: c.word, key: c.key });
+            if (dist.length === 3) break;
+          }
+        }
+        const fullSent = insertBlankAnswer(rawText, correctWord);
+        vocabQs.push({
           kind: "cloze",
           badge: "Từ vựng",
-          prompt: String(target.example).replace(re, "______"),
-          sub: state.settings.showVi ? `Gợi ý nghĩa: ${target.vi}` : "",
-          speakText: target.word,
-          answerKey: target.key,
-          answerWord: target.word,
-          options: opts
-        };
+          prompt: icon + rawText,
+          sub: matched ? `💡 Nghĩa từ cần điền: ${matched.vi}${matched.pos ? ` (${matched.pos})` : ""}` : "Chọn từ điền vào chỗ trống phù hợp nhất",
+          speakText: fullSent,
+          answerKey: targetKey,
+          answerWord: correctWord,
+          answerSentence: fullSent,
+          options: shuffle([{ word: correctWord, key: targetKey }, ...dist])
+        });
+        markUsed(targetKey, correctWord);
       }
-      if (mode === 2) {
-        return {
-          kind: "audio",
+    } else {
+      const clozePool = shuffle(all).filter(t => {
+        if (!t.example || !t.word) return false;
+        const re = new RegExp(`(?<![A-Za-z])(${escapeRe(t.word)})(?![A-Za-z])`, "i");
+        return re.test(t.example);
+      });
+      for (const target of clozePool.slice(0, 2)) {
+        const re = new RegExp(`(?<![A-Za-z])(${escapeRe(target.word)})(?![A-Za-z])`, "i");
+        const dist = pickDistinctDistractors(all, target, 3).map(x => ({ word: x.word, key: x.key }));
+        vocabQs.push({
+          kind: "cloze",
           badge: "Từ vựng",
-          prompt: "🔊 Nghe và chọn đúng từ bạn vừa nghe!",
-          sub: "",
-          speakText: target.word,
+          prompt: (target.icon ? `${target.icon} ` : "") + String(target.example).replace(re, "______"),
+          sub: `💡 Nghĩa từ cần điền: ${target.vi}${target.pos ? ` (${target.pos})` : ""}`,
+          speakText: target.example,
           answerKey: target.key,
           answerWord: target.word,
-          options: opts
-        };
+          answerSentence: target.example,
+          options: shuffle([{ word: target.word, key: target.key }, ...dist])
+        });
+        markUsed(target.key, target.word);
       }
-      return {
+    }
+
+    // 2. 2 x Visual + Meaning + IPA
+    const remaining = () => shuffle(all.filter(w => !usedKeys.has(w.key) && !usedWords.has(String(w.word || "").toLowerCase().trim())));
+    for (const target of remaining().slice(0, 2)) {
+      const dist = pickDistinctDistractors(all, target, 3).map(x => ({ word: x.word, key: x.key }));
+      const fullSent = target.example ? `${target.word}. ${target.example}` : target.word;
+      vocabQs.push({
         kind: "meaning",
         badge: "Từ vựng",
         prompt: `${target.icon || "💡"} ${target.vi}`,
@@ -7387,23 +7507,48 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
         speakText: target.word,
         answerKey: target.key,
         answerWord: target.word,
-        options: opts
-      };
-    });
+        answerSentence: fullSent,
+        exampleSentence: target.example || "",
+        options: shuffle([{ word: target.word, key: target.key }, ...dist])
+      });
+      markUsed(target.key, target.word);
+    }
 
-    if (!hasGram) return vocabQs;
+    // 3. 1 x Listen & Pick
+    const audioCount = hasGram ? Math.max(0, 5 - vocabQs.length) : Math.max(0, Math.min(10, all.length) - vocabQs.length);
+    for (const target of remaining().slice(0, audioCount)) {
+      const dist = pickDistinctDistractors(all, target, 3).map(x => ({ word: x.word, key: x.key }));
+      const fullSent = target.example ? `${target.word}. ${target.example}` : target.word;
+      vocabQs.push({
+        kind: "audio",
+        badge: "Từ vựng",
+        prompt: "🔊 Nghe và chọn đúng từ bạn vừa nghe!",
+        sub: "",
+        speakText: target.word,
+        answerKey: target.key,
+        answerWord: target.word,
+        answerSentence: fullSent,
+        exampleSentence: target.example || "",
+        options: shuffle([{ word: target.word, key: target.key }, ...dist])
+      });
+      markUsed(target.key, target.word);
+    }
+
+    if (!hasGram) return shuffle(vocabQs);
     const gramIdxs = shuffle(u.practice_b.map((_, i) => i)).slice(0, 5);
     const gramQs = gramIdxs.map(i => {
       const item = u.practice_b[i];
       const right = ansObj.b[i];
+      const fullSent = insertBlankAnswer(item.q, item[right] || "");
       return {
         kind: "grammar",
         badge: "Ngữ pháp",
         prompt: item.q,
         sub: "Chọn đáp án đúng nhất (A / B / C)",
-        speakText: insertBlankAnswer(item.q, item[right] || ""),
+        speakText: fullSent,
         answerKey: right,
-        answerWord: insertBlankAnswer(item.q, item[right] || ""),
+        answerWord: fullSent,
+        answerSentence: fullSent,
         options: ["a", "b", "c"].map(k => ({ word: `${k.toUpperCase()}. ${item[k] || ""}`, key: k }))
       };
     });
@@ -7497,16 +7642,24 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
         <div class="boss-kind-badge ${q.kind === "grammar" ? "" : "vocab"}">${q.kind === "grammar" ? "📘 Ngữ pháp" : "🃏 Từ vựng"}</div>
         <div style="font-size:1.18rem; font-weight:800; line-height:1.5; margin-bottom:6px;">${esc(q.prompt)}</div>
         ${q.sub ? `<div style="font-size:0.9rem; color:var(--muted); margin-bottom:8px;">${esc(q.sub)}</div>` : ""}
-        ${q.kind === "audio" ? `<button class="btn btn-primary btn-sm" id="boss-hear">🔊 Nghe lại từ</button>` : ""}
+        ${q.kind === "audio" && !bs.answered ? `<div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:6px;"><button class="btn btn-primary btn-sm" id="boss-hear">🔊 Listen · Nghe lại</button><button class="btn btn-soft-orange btn-sm" id="boss-slow">🐢 Slow · Chậm</button></div>` : ""}
         <div class="boss-options">${optsHtml}</div>
         ${bs.answered ? `
-          <div style="margin-top:14px;">
-            <button class="btn btn-primary" id="boss-next">${bs.idx + 1 >= bs.qs.length ? "🏁 Result · Xem kết quả" : "Next · Câu tiếp →"}</button>
+          <div class="feedback ${bs.chosenKey === q.answerKey ? "ok" : "err"}" style="margin-top:12px; text-align:left;">
+            <strong>💬 ${bs.chosenKey === q.answerKey ? "Chính xác!" : "Câu đúng:"}</strong> ${esc(q.answerSentence || q.answerWord)}
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-soft-green btn-sm" id="boss-hear-full">🔊 Hear Sentence · Nghe cả câu</button>
+            <button class="btn btn-primary btn-sm" id="boss-next">${bs.idx + 1 >= bs.qs.length ? "🏁 Result · Xem kết quả" : "Next · Câu tiếp →"}</button>
           </div>` : ""}
       </div>`;
 
     const bh = document.getElementById("boss-hear");
     if (bh) bh.addEventListener("click", () => Speech.speak(q.speakText));
+    const bsl = document.getElementById("boss-slow");
+    if (bsl) bsl.addEventListener("click", () => Speech.speak(q.speakText, 0.72));
+    const bhf = document.getElementById("boss-hear-full");
+    if (bhf) bhf.addEventListener("click", () => Speech.speak(q.answerSentence || q.answerWord));
     container.querySelectorAll("[data-bopt]").forEach(btn => btn.addEventListener("click", () => {
       if (bs.answered) return;
       bs.answered = true;
@@ -7514,7 +7667,7 @@ window.WORKBOOK_ANSWERS = {"1":{"a":[0,1,2,3,4,5,6,7,8,9],"b":"bbbbaabbca","c":"
       if (bs.chosenKey === q.answerKey) {
         bs.score++;
         SFX.correct();
-        Speech.speak(q.answerWord);
+        Speech.speak(q.answerSentence || q.answerWord);
       } else {
         bs.hearts--;
         if (q.kind !== "grammar") addMissed(u.unit, q.answerKey);
